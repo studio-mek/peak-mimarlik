@@ -31,77 +31,88 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-t-[3px] border-t-peak-brass ${
         isScrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-neutral-200 py-4 shadow-sm"
-          : "bg-transparent py-6"
+          ? "bg-peak-paper/95 backdrop-blur-md border-b border-peak-blue/20 py-3.5"
+          : "bg-peak-paper/85 backdrop-blur-sm border-b border-peak-border/80 py-5"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between">
-        {/* Sol Taraf: Logo */}
+        {/* Sol Taraf: 1960s Mühür Logo */}
         <Logo />
 
-        {/* Sağ Taraf: Desktop Navigasyon */}
+        {/* Sağ Taraf: Desktop Navigasyon (Pafta İndeks Tarzı) */}
         <nav className="hidden md:flex items-center space-x-10">
           <Link
             href="/projeler"
-            className={`text-sm uppercase tracking-[0.2em] font-bold transition-colors relative py-1 ${
+            className={`text-xs uppercase tracking-[0.22em] font-semibold transition-colors relative py-1.5 inline-flex items-center gap-2 ${
               isProjectsActive
-                ? "text-neutral-900 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-neutral-900"
-                : "text-neutral-600 hover:text-neutral-900"
+                ? "text-peak-blue after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-peak-brass"
+                : "text-peak-slate hover:text-peak-blue"
             }`}
           >
-            {settings.nav_projects_label || "Projeler"}
+            <span aria-hidden="true" className="font-mono text-[10px] text-peak-brass font-semibold">01</span>
+            <span>{settings.nav_projects_label || "Projeler"}</span>
           </Link>
 
           <button
             onClick={openAbout}
             type="button"
-            className="text-sm uppercase tracking-[0.2em] font-bold text-neutral-600 hover:text-neutral-900 transition-colors py-1 group inline-flex items-center gap-1.5 cursor-pointer"
+            className="text-xs uppercase tracking-[0.22em] font-semibold text-peak-blue border border-peak-blue px-4 py-2 hover:bg-peak-blue hover:text-peak-paper transition-colors group inline-flex items-center gap-2 cursor-pointer"
           >
+            <span aria-hidden="true" className="font-mono text-[10px] text-peak-brass group-hover:text-peak-brass font-semibold">
+              02
+            </span>
             <span>{settings.nav_about_label || "Hakkımızda"}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </button>
         </nav>
 
         {/* Mobil Menü Butonu */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-neutral-900 hover:text-neutral-600 transition-colors cursor-pointer"
+          className="md:hidden p-2 border border-peak-blue/30 text-peak-blue hover:bg-peak-surface transition-colors cursor-pointer"
           aria-label="Menüyü aç/kapat"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {/* Mobil Menü Açılır Panel */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[73px] bg-white border-b border-neutral-200 p-8 shadow-2xl animate-fade-in flex flex-col space-y-6 text-neutral-900">
+        <div className="md:hidden fixed inset-x-0 top-[76px] bg-peak-paper border-b-2 border-peak-blue p-8 shadow-xl animate-fade-in flex flex-col space-y-6 text-peak-blue">
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="text-base uppercase tracking-[0.2em] font-bold text-neutral-700 hover:text-neutral-900 transition-colors"
+            className="text-sm uppercase tracking-[0.2em] font-semibold text-peak-slate hover:text-peak-blue transition-colors flex items-center gap-3"
           >
-            Ana Sayfa
+            <span className="font-mono text-xs text-peak-brass">00</span>
+            <span>Ana Sayfa</span>
           </Link>
           <Link
             href="/projeler"
             onClick={() => setMobileMenuOpen(false)}
-            className={`text-base uppercase tracking-[0.2em] font-bold transition-colors ${
-              isProjectsActive ? "text-neutral-900 underline" : "text-neutral-700 hover:text-neutral-900"
+            className={`text-sm uppercase tracking-[0.2em] font-semibold transition-colors flex items-center gap-3 ${
+              isProjectsActive
+                ? "text-peak-blue underline decoration-peak-brass decoration-2 underline-offset-4"
+                : "text-peak-slate hover:text-peak-blue"
             }`}
           >
-            {settings.nav_projects_label || "Projeler"}
+            <span className="font-mono text-xs text-peak-brass">01</span>
+            <span>{settings.nav_projects_label || "Projeler"}</span>
           </Link>
           <button
             onClick={() => {
               setMobileMenuOpen(false);
               openAbout();
             }}
-            className="text-left text-base uppercase tracking-[0.2em] font-bold text-neutral-700 hover:text-neutral-900 transition-colors flex items-center justify-between cursor-pointer"
+            className="text-left text-sm uppercase tracking-[0.2em] font-semibold text-peak-blue hover:text-peak-navy transition-colors flex items-center justify-between pt-3 border-t border-peak-border cursor-pointer"
           >
-            <span>{settings.nav_about_label || "Hakkımızda"} & İletişim</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <span className="flex items-center gap-3">
+              <span className="font-mono text-xs text-peak-brass">02</span>
+              <span>{settings.nav_about_label || "Hakkımızda"} & İletişim</span>
+            </span>
+            <ArrowUpRight className="w-4 h-4 text-peak-brass" />
           </button>
         </div>
       )}

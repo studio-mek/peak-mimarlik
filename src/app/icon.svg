@@ -1,26 +1,34 @@
-<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .cube-stroke { stroke: #171717; }
-    .cube-fill { fill: rgba(23, 23, 23, 0.18); }
+    .peak-mass { fill: #142B52; }
+    .peak-roof { stroke: #C88A2E; }
     @media (prefers-color-scheme: dark) {
-      .cube-stroke { stroke: #f5f5f5; }
-      .cube-fill { fill: rgba(245, 245, 245, 0.22); }
+      .peak-mass { fill: #F4F1EA; }
+      .peak-roof { stroke: #C88A2E; }
     }
   </style>
   <path
-    d="M16 3L28 10V22L16 29L4 22V10L16 3Z"
-    class="cube-stroke"
-    stroke-width="2"
-    stroke-linejoin="round"
+    d="M10 88 V34 L28 24 V60 H19 V88 Z M18.5 37 V49 H22.5 V35 Z"
+    fill-rule="evenodd"
+    class="peak-mass"
   />
   <path
-    d="M16 3V16M16 16V29M16 16L28 10M16 16L4 10"
-    class="cube-stroke"
-    stroke-width="2"
-    stroke-linejoin="round"
+    d="M30.5 88 V22.5 L48.5 12.5 V23 L38.5 28.5 V46 H48 V55 H38.5 V78 H48.5 V88 Z"
+    class="peak-mass"
   />
-  <polygon
-    points="16,10 22,13.5 22,20.5 16,24 10,20.5 10,13.5"
-    class="cube-fill"
+  <path
+    d="M51 88 V12.5 L69 22.5 V88 H60.5 V65 H59.5 V88 Z M58 31 V55 H62 V33 Z"
+    fill-rule="evenodd"
+    class="peak-mass"
+  />
+  <path
+    d="M71.5 88 V24 L89.5 34 L79.5 55 L89.5 88 H80.5 L76.5 69 V88 Z"
+    class="peak-mass"
+  />
+  <path
+    d="M10 29 L50 7 L90 29"
+    class="peak-roof"
+    stroke-width="4"
+    stroke-linejoin="miter"
   />
 </svg>

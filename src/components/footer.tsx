@@ -12,40 +12,52 @@ export function Footer() {
   const { settings } = useSiteSettings();
 
   return (
-    <footer className="border-t border-neutral-200 bg-neutral-100 text-neutral-900 transition-colors">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-20">
+    <footer className="border-t-2 border-peak-blue bg-peak-surface text-peak-blue transition-colors">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-14 sm:py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 sm:gap-8">
           {/* Logo and brief intro */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-5 space-y-5">
             <Logo />
-            <p className="text-sm text-neutral-700 max-w-sm leading-relaxed mt-4 font-normal">
-              {settings.footer_description || "Mekânın doğasını, ışık ve malzemenin yalın dengesiyle yeniden tanımlayan çağdaş mimarlık ve tasarım stüdyosu."}
+            <p className="text-sm text-peak-slate max-w-sm leading-relaxed font-normal">
+              {settings.footer_description ||
+                "Mekânın doğasını, ışık ve malzemenin yalın dengesiyle yeniden tanımlayan çağdaş mimarlık ve tasarım stüdyosu."}
             </p>
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-peak-slate pt-1">
+              <span className="w-2 h-2 bg-peak-brass" />
+              <span>İSTANBUL • MİMARLIK & TASARIM</span>
+            </div>
           </div>
 
           {/* Quick links */}
           <div className="md:col-span-3 space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.25em] font-bold text-neutral-900">
-              Menü
+            <h4 className="font-mono text-xs uppercase tracking-[0.25em] font-semibold text-peak-blue flex items-center gap-2">
+              <span aria-hidden="true" className="text-peak-brass">01 /</span>
+              <span>Menü</span>
             </h4>
-            <ul className="space-y-2.5 text-sm font-medium">
+            <ul className="space-y-3 text-sm font-medium border-l border-peak-border pl-4">
               <li>
-                <Link href="/" className="text-neutral-700 hover:text-neutral-900 transition-colors">
+                <Link
+                  href="/"
+                  className="text-peak-slate hover:text-peak-blue transition-colors"
+                >
                   Ana Sayfa
                 </Link>
               </li>
               <li>
-                <Link href="/projeler" className="text-neutral-700 hover:text-neutral-900 transition-colors">
+                <Link
+                  href="/projeler"
+                  className="text-peak-slate hover:text-peak-blue transition-colors"
+                >
                   {settings.nav_projects_label || "Tüm Projeler"}
                 </Link>
               </li>
               <li>
                 <button
                   onClick={openAbout}
-                  className="text-neutral-700 hover:text-neutral-900 transition-colors inline-flex items-center gap-1 group text-left cursor-pointer"
+                  className="text-peak-slate hover:text-peak-blue transition-colors inline-flex items-center gap-1 group text-left cursor-pointer"
                 >
                   <span>{settings.nav_about_label || "Hakkımızda"} & İletişim</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-peak-brass group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </button>
               </li>
             </ul>
@@ -53,30 +65,37 @@ export function Footer() {
 
           {/* Contact quick info */}
           <div className="md:col-span-4 space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.25em] font-bold text-neutral-900">
-              İletişim
+            <h4 className="font-mono text-xs uppercase tracking-[0.25em] font-semibold text-peak-blue flex items-center gap-2">
+              <span aria-hidden="true" className="text-peak-brass">02 /</span>
+              <span>İletişim</span>
             </h4>
-            <div className="space-y-2 text-sm text-neutral-700">
+            <div className="space-y-2.5 text-sm text-peak-slate border-l border-peak-border pl-4">
               <p>
-                <a href={`mailto:${settings.contact_email}`} className="hover:text-neutral-900 underline font-medium">
+                <a
+                  href={`mailto:${settings.contact_email}`}
+                  className="text-peak-blue hover:text-peak-brass underline decoration-peak-brass/60 underline-offset-4 font-medium transition-colors"
+                >
                   {settings.contact_email}
                 </a>
               </p>
               <p>
-                <a href={`tel:${settings.contact_phone}`} className="hover:text-neutral-900 font-medium">
+                <a
+                  href={`tel:${settings.contact_phone}`}
+                  className="hover:text-peak-blue font-mono text-xs font-medium tracking-wide transition-colors"
+                >
                   {settings.contact_phone}
                 </a>
               </p>
               {(settings.instagram_url || settings.linkedin_url) && (
-                <div className="flex items-center gap-4 pt-2">
+                <div className="flex items-center gap-5 pt-2">
                   {settings.instagram_url && (
                     <a
                       href={settings.instagram_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs uppercase tracking-wider font-semibold text-neutral-700 hover:text-neutral-900 transition-colors"
+                      className="font-mono text-[11px] uppercase tracking-[0.2em] font-semibold text-peak-blue hover:text-peak-brass transition-colors"
                     >
-                      Instagram
+                      Instagram ↗
                     </a>
                   )}
                   {settings.linkedin_url && (
@@ -84,9 +103,9 @@ export function Footer() {
                       href={settings.linkedin_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs uppercase tracking-wider font-semibold text-neutral-700 hover:text-neutral-900 transition-colors"
+                      className="font-mono text-[11px] uppercase tracking-[0.2em] font-semibold text-peak-blue hover:text-peak-brass transition-colors"
                     >
-                      LinkedIn
+                      LinkedIn ↗
                     </a>
                   )}
                 </div>
@@ -95,14 +114,17 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-neutral-300 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-600 font-medium">
-          <p>© {new Date().getFullYear()} {settings.footer_copyright || "Arch Studio Mimarlık. Tüm hakları saklıdır."}</p>
-          
+        {/* Bottom archival stamp bar */}
+        <div className="mt-14 pt-6 border-t border-peak-border flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-peak-slate">
+          <p>
+            © {new Date().getFullYear()}{" "}
+            {settings.footer_copyright || "Peak Mimarlık. Tüm hakları saklıdır."}
+          </p>
+
           <div className="flex items-center gap-6">
             <button
               onClick={openAbout}
-              className="hover:text-neutral-900 transition-colors cursor-pointer"
+              className="hover:text-peak-blue transition-colors cursor-pointer"
             >
               {settings.nav_about_label || "Hakkımızda"}
             </button>
