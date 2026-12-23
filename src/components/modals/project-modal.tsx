@@ -3,16 +3,16 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useModal } from "@/context/modal-context";
-import { 
-  X, 
-  ChevronLeft, 
-  ChevronRight, 
-  MapPin, 
-  Calendar, 
-  Maximize2, 
-  Share2, 
-  Check, 
-  Layers
+import {
+  X,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Calendar,
+  Maximize2,
+  Share2,
+  Check,
+  Layers,
 } from "lucide-react";
 
 export function ProjectModal() {
@@ -20,12 +20,11 @@ export function ProjectModal() {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  // Gather all images (cover_image + gallery)
   const allImages = selectedProject
     ? Array.from(
         new Set([
           selectedProject.cover_image,
-          ...(selectedProject.gallery || [])
+          ...(selectedProject.gallery || []),
         ])
       ).filter(Boolean)
     : [];
@@ -79,60 +78,19 @@ export function ProjectModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 lg:p-8 animate-fade-in"
     >
       {/* Backdrop */}
       <div
         onClick={closeProject}
-        className="fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-peak-navy/85 backdrop-blur-sm transition-opacity"
       />
 
-      {/* Solid Opaque White Modal Container with high contrast */}
-      <div className="relative w-full max-w-5xl max-h-[92vh] bg-white text-neutral-900 rounded-2xl border border-neutral-200 shadow-2xl overflow-hidden flex flex-col z-10 animate-scale-in">
-        {/* Top Floating Bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 bg-white sticky top-0 z-30">
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-widest bg-neutral-900 text-white">
-              {selectedProject.category}
-            </span>
-            <span className="text-xs font-semibold text-neutral-600 hidden sm:inline">
-              {selectedProject.location} • {selectedProject.year}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleShare}
-              className="p-2 rounded-full text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 transition-colors inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
-              title="Proje Bağlantısını Kopyala"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-4 h-4 text-green-600" />
-                  <span className="text-green-600 hidden sm:inline">Kopyalandı</span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="w-4 h-4" />
-                  <span className="hidden sm:inline">Paylaş</span>
-                </>
-              )}
-            </button>
-
-            <button
-              onClick={closeProject}
-              className="p-2 rounded-full text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
-              aria-label="Kapat"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto bg-white">
-          {/* Main Hero Gallery Showcase */}
-          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-neutral-950 overflow-hidden group">
+      {/* 2-Column Split Architectural Plate Viewer */}
+      <div className="relative z-10 w-full max-w-6xl h-[92vh] bg-peak-card text-peak-blue border-2 border-peak-blue shadow-[10px_10px_0px_#c88a2e] overflow-hidden grid grid-cols-1 lg:grid-cols-12 animate-scale-in">
+        {/* LEFT 7 COLS: Dark Exhibition Photography Stage */}
+        <div className="lg:col-span-7 bg-peak-navy flex flex-col min-h-[280px] sm:min-h-[360px] lg:min-h-0 lg:border-r-2 border-peak-blue">
+          <div className="relative flex-1 overflow-hidden">
             {allImages[activeImageIndex] ? (
               <Image
                 src={allImages[activeImageIndex]}
@@ -140,51 +98,56 @@ export function ProjectModal() {
                 fill
                 priority
                 className="object-cover transition-opacity duration-500"
-                sizes="(max-width: 1280px) 100vw, 1200px"
+                sizes="(max-width: 1024px) 100vw, 60vw"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-neutral-400">
+              <div className="w-full h-full flex items-center justify-center text-peak-paper/60 font-mono text-xs uppercase">
                 Görsel bulunamadı
               </div>
             )}
 
-            {/* Gallery Navigation Arrows */}
+            {/* Category Stamp Top-Left */}
+            <div className="absolute top-4 left-4 bg-peak-blue/90 border border-peak-brass/80 text-peak-paper font-mono text-[10px] uppercase tracking-[0.22em] px-3 py-1 font-semibold">
+              {selectedProject.category}
+            </div>
+
+            {/* Navigation Arrows & Counter */}
             {allImages.length > 1 && (
               <>
                 <button
                   onClick={handlePrevImage}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-sm transition-all opacity-80 hover:opacity-100 cursor-pointer"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 p-2.5 bg-peak-blue/85 hover:bg-peak-blue text-peak-paper border border-peak-brass/70 transition-all cursor-pointer"
                   aria-label="Önceki görsel"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
                 <button
                   onClick={handleNextImage}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-sm transition-all opacity-80 hover:opacity-100 cursor-pointer"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 p-2.5 bg-peak-blue/85 hover:bg-peak-blue text-peak-paper border border-peak-brass/70 transition-all cursor-pointer"
                   aria-label="Sonraki görsel"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
 
-                {/* Image counter indicator */}
-                <div className="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-white text-xs font-mono tracking-wider font-semibold">
-                  {activeImageIndex + 1} / {allImages.length}
+                <div className="absolute bottom-4 right-4 px-3 py-1 bg-peak-blue/90 border border-peak-brass/70 text-peak-paper text-xs font-mono tracking-wider font-semibold">
+                  {String(activeImageIndex + 1).padStart(2, "0")} /{" "}
+                  {String(allImages.length).padStart(2, "0")}
                 </div>
               </>
             )}
           </div>
 
-          {/* Thumbnail Strip (if multiple images) */}
+          {/* Thumbnail Filmstrip */}
           {allImages.length > 1 && (
-            <div className="flex items-center gap-2 px-6 py-3 bg-neutral-100 border-b border-neutral-200 overflow-x-auto">
+            <div className="flex items-center gap-2 px-4 py-3 bg-peak-blue border-t border-peak-brass/40 overflow-x-auto shrink-0">
               {allImages.map((img, idx) => (
                 <button
                   key={idx}
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`relative w-16 h-12 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
+                  className={`relative w-16 h-11 overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
                     activeImageIndex === idx
-                      ? "border-neutral-900 scale-105 shadow-md"
-                      : "border-transparent opacity-60 hover:opacity-100"
+                      ? "border-peak-brass opacity-100"
+                      : "border-transparent opacity-50 hover:opacity-100"
                   }`}
                 >
                   <Image
@@ -198,79 +161,127 @@ export function ProjectModal() {
               ))}
             </div>
           )}
+        </div>
 
-          {/* Project Details Body */}
-          <div className="p-6 sm:p-10 space-y-8 bg-white">
-            {/* Title & Summary */}
+        {/* RIGHT 5 COLS: Independently Scrollable Archival Project Dossier */}
+        <div className="lg:col-span-5 flex flex-col min-h-0 bg-peak-card">
+          {/* Action Header */}
+          <div className="flex items-center justify-between px-6 py-4 border-b border-peak-blue/20 bg-peak-surface shrink-0">
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-peak-slate font-semibold">
+              {selectedProject.location} • {selectedProject.year}
+            </span>
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleShare}
+                className="px-3 py-1.5 border border-peak-blue/25 text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors inline-flex items-center gap-1.5 font-mono text-xs font-semibold cursor-pointer"
+                title="Proje Bağlantısını Kopyala"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-700" />
+                    <span className="text-emerald-700 hidden sm:inline">Kopyalandı</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Paylaş</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                onClick={closeProject}
+                className="p-1.5 border border-peak-blue/25 text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors cursor-pointer"
+                aria-label="Kapat"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Scrollable Dossier Body */}
+          <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
             <div className="space-y-3">
-              <h1 id="project-modal-title" className="text-2xl sm:text-4xl font-display font-semibold text-neutral-900 tracking-tight">
+              <h1
+                id="project-modal-title"
+                className="text-2xl sm:text-3xl font-display font-semibold text-peak-blue tracking-tight leading-tight"
+              >
                 {selectedProject.title}
               </h1>
               {selectedProject.summary && (
-                <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal">
+                <p className="text-sm sm:text-base text-peak-slate leading-relaxed border-l-2 border-peak-brass pl-4">
                   {selectedProject.summary}
                 </p>
               )}
             </div>
 
-            {/* Specs Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-xl bg-neutral-50 border border-neutral-200">
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-neutral-500 font-bold">
-                  <MapPin className="w-3.5 h-3.5 text-neutral-900" />
+            {/* 2x2 Architectural Title Block */}
+            <div className="grid grid-cols-2 border border-peak-blue/25 bg-peak-surface/60">
+              <div className="p-3.5 border-r border-b border-peak-border space-y-1">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-peak-slate font-semibold">
+                  <MapPin className="w-3 h-3 text-peak-brass" />
                   <span>Konum</span>
                 </div>
-                <p className="text-sm font-bold text-neutral-900">{selectedProject.location || "-"}</p>
+                <p className="text-xs sm:text-sm font-semibold text-peak-blue">
+                  {selectedProject.location || "-"}
+                </p>
               </div>
 
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-neutral-500 font-bold">
-                  <Calendar className="w-3.5 h-3.5 text-neutral-900" />
+              <div className="p-3.5 border-b border-peak-border space-y-1">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-peak-slate font-semibold">
+                  <Calendar className="w-3 h-3 text-peak-brass" />
                   <span>Yıl</span>
                 </div>
-                <p className="text-sm font-bold text-neutral-900">{selectedProject.year || "-"}</p>
+                <p className="text-xs sm:text-sm font-mono font-semibold text-peak-blue">
+                  {selectedProject.year || "-"}
+                </p>
               </div>
 
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-neutral-500 font-bold">
-                  <Maximize2 className="w-3.5 h-3.5 text-neutral-900" />
+              <div className="p-3.5 border-r border-peak-border space-y-1">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-peak-slate font-semibold">
+                  <Maximize2 className="w-3 h-3 text-peak-brass" />
                   <span>Alan</span>
                 </div>
-                <p className="text-sm font-bold text-neutral-900">{selectedProject.area || "-"}</p>
+                <p className="text-xs sm:text-sm font-mono font-semibold text-peak-blue">
+                  {selectedProject.area || "-"}
+                </p>
               </div>
 
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-neutral-500 font-bold">
-                  <Layers className="w-3.5 h-3.5 text-neutral-900" />
+              <div className="p-3.5 space-y-1">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-peak-slate font-semibold">
+                  <Layers className="w-3 h-3 text-peak-brass" />
                   <span>Tipoloji</span>
                 </div>
-                <p className="text-sm font-bold text-neutral-900">{selectedProject.category || "-"}</p>
+                <p className="text-xs sm:text-sm font-semibold text-peak-blue">
+                  {selectedProject.category || "-"}
+                </p>
               </div>
             </div>
 
-            {/* Architectural Narrative Description */}
-            <div className="space-y-4">
-              <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-neutral-900">
+            {/* Narrative */}
+            <div className="space-y-3">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] font-semibold text-peak-brass">
                 Mimari Yaklaşım & Tasarım Hikayesi
               </h3>
-              <div className="text-neutral-800 leading-relaxed text-sm sm:text-base space-y-4">
+              <div className="text-peak-blue/90 leading-relaxed text-sm space-y-3.5">
                 {(selectedProject.description || "").split("\n\n").map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}
               </div>
             </div>
 
-            {/* Services / Scope */}
+            {/* Services */}
             {selectedProject.services && selectedProject.services.length > 0 && (
-              <div className="space-y-3 pt-4 border-t border-neutral-200">
-                <h3 className="text-xs uppercase tracking-[0.2em] font-bold text-neutral-900">
+              <div className="space-y-2.5 pt-4 border-t border-peak-border">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] font-semibold text-peak-brass">
                   Verilen Hizmetler & Kapsam
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {selectedProject.services.map((svc, i) => (
                     <span
                       key={i}
-                      className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-100 text-neutral-900 border border-neutral-300"
+                      className="px-3 py-1 font-mono text-[11px] font-medium bg-peak-surface text-peak-blue border border-peak-blue/25"
                     >
                       {svc}
                     </span>
@@ -279,17 +290,17 @@ export function ProjectModal() {
               </div>
             )}
           </div>
-        </div>
 
-        {/* Modal Footer */}
-        <div className="p-4 sm:px-10 border-t border-neutral-200 bg-neutral-50 flex items-center justify-between text-xs text-neutral-600">
-          <span>Arch Studio Portfolyosu</span>
-          <button
-            onClick={closeProject}
-            className="hover:text-neutral-900 underline uppercase tracking-wider font-semibold cursor-pointer"
-          >
-            Kapat
-          </button>
+          {/* Footer Bar */}
+          <div className="px-6 py-3.5 border-t border-peak-blue/20 bg-peak-surface flex items-center justify-between font-mono text-[11px] text-peak-slate shrink-0">
+            <span>Peak Mimarlık Portfolyosu</span>
+            <button
+              onClick={closeProject}
+              className="text-peak-blue hover:text-peak-brass underline underline-offset-4 uppercase tracking-[0.18em] font-semibold cursor-pointer"
+            >
+              Kapat
+            </button>
+          </div>
         </div>
       </div>
     </div>

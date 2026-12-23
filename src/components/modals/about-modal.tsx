@@ -4,16 +4,18 @@ import React, { useState, useEffect } from "react";
 import { useModal } from "@/context/modal-context";
 import { useSiteSettings } from "@/context/settings-context";
 import { submitContactMessage } from "@/lib/data-service";
-import { 
-  X, 
-  Mail, 
-  Phone, 
-  Instagram, 
-  Linkedin, 
-  Sparkles,
+import { Logo } from "@/components/logo";
+import {
+  X,
+  Mail,
+  Phone,
+  Instagram,
+  Linkedin,
   Send,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  MapPin,
+  Clock,
 } from "lucide-react";
 
 export function AboutModal() {
@@ -109,351 +111,434 @@ export function AboutModal() {
 
   if (!isAboutOpen) return null;
 
+  const tabs: { id: "about" | "services" | "contact"; num: string; label: string }[] = [
+    { id: "about", num: "01", label: settings.about_tab1_label || "Felsefe & Vizyon" },
+    { id: "services", num: "02", label: settings.about_tab2_label || "Hizmetlerimiz" },
+    { id: "contact", num: "03", label: settings.about_tab3_label || "İletişim & Randevu" },
+  ];
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="about-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 animate-fade-in"
+      className="fixed inset-0 z-50 flex justify-end animate-fade-in"
     >
-      {/* Dark frosted Backdrop */}
+      {/* Frosted Navy Backdrop */}
       <div
         onClick={closeAbout}
-        className="fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-peak-navy/75 backdrop-blur-sm transition-opacity"
       />
 
-      {/* Solid Opaque White Modal Container with clean borders and high contrast */}
-      <div className="relative w-full max-w-4xl max-h-[90vh] bg-white text-neutral-900 rounded-2xl border border-neutral-200 shadow-2xl overflow-hidden flex flex-col z-10 animate-scale-in">
-        {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 sm:px-10 py-5 border-b border-neutral-200 bg-white sticky top-0 z-20">
-          <div>
-            <span className="text-[11px] uppercase tracking-[0.25em] text-neutral-500 font-bold">
-              {settings.about_modal_tag || "Arch Studio Mimarlık"}
-            </span>
-            <h2 id="about-modal-title" className="text-xl sm:text-2xl font-display font-semibold tracking-tight text-neutral-900 mt-0.5">
-              {settings.about_modal_title || "Hakkımızda & İletişim"}
-            </h2>
-          </div>
-
-          <button
-            onClick={closeAbout}
-            className="p-2.5 rounded-full text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
-            aria-label="Kapat"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Tab Navigation */}
-        <div className="flex border-b border-neutral-200 px-6 sm:px-10 bg-neutral-50 text-sm font-medium">
-          <button
-            onClick={() => setActiveTab("about")}
-            className={`py-3.5 mr-8 border-b-2 tracking-wider uppercase text-xs transition-colors cursor-pointer ${
-              activeTab === "about"
-                ? "border-neutral-900 text-neutral-900 font-bold"
-                : "border-transparent text-neutral-500 hover:text-neutral-900"
-            }`}
-          >
-            {settings.about_tab1_label || "Felsefe & Vizyon"}
-          </button>
-          <button
-            onClick={() => setActiveTab("services")}
-            className={`py-3.5 mr-8 border-b-2 tracking-wider uppercase text-xs transition-colors cursor-pointer ${
-              activeTab === "services"
-                ? "border-neutral-900 text-neutral-900 font-bold"
-                : "border-transparent text-neutral-500 hover:text-neutral-900"
-            }`}
-          >
-            {settings.about_tab2_label || "Hizmetlerimiz"}
-          </button>
-          <button
-            onClick={() => setActiveTab("contact")}
-            className={`py-3.5 border-b-2 tracking-wider uppercase text-xs transition-colors cursor-pointer ${
-              activeTab === "contact"
-                ? "border-neutral-900 text-neutral-900 font-bold"
-                : "border-transparent text-neutral-500 hover:text-neutral-900"
-            }`}
-          >
-            {settings.about_tab3_label || "İletişim & Randevu"}
-          </button>
-        </div>
-
-        {/* Modal Scrollable Body */}
-        <div className="flex-1 overflow-y-auto px-6 sm:px-10 py-8 space-y-8 bg-white">
-          {/* TAB 1: ABOUT */}
-          {activeTab === "about" && (
-            <div className="space-y-8 animate-fade-in">
+      {/* Right-Anchored Full-Height Architectural Dossier Drawer */}
+      <div className="relative z-10 w-full max-w-5xl h-full bg-peak-card text-peak-blue border-l-4 border-peak-brass shadow-2xl flex flex-col md:flex-row overflow-hidden">
+        {/* LEFT SIDEBAR RAIL (Desktop: Vertical Dark Blue Index | Mobile: Compact Top Header) */}
+        <aside className="md:w-72 lg:w-80 shrink-0 bg-peak-blue text-peak-paper flex flex-col justify-between border-b-2 md:border-b-0 md:border-r-2 border-peak-brass/60">
+          <div className="p-6 sm:p-8 space-y-6">
+            <div className="flex items-start justify-between gap-4">
               <div className="space-y-3">
-                <h3 className="text-2xl sm:text-3xl font-display font-medium text-neutral-900 leading-snug">
-                  {settings.about_subtitle}
-                </h3>
-                <div className="w-16 h-[2px] bg-neutral-900" />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-neutral-700 leading-relaxed text-sm sm:text-base">
-                <p>{settings.about_description_p1}</p>
-                <p>{settings.about_description_p2}</p>
-              </div>
-
-              {/* Architectural Quote Box */}
-              <div className="p-6 sm:p-8 bg-neutral-100 rounded-xl border border-neutral-200 relative">
-                <div className="flex items-center gap-2 mb-3 text-xs tracking-widest uppercase text-neutral-600 font-semibold">
-                  <Sparkles className="w-4 h-4 text-neutral-900" />
-                  <span>Tasarım Manifestosu</span>
+                <div className="pointer-events-none">
+                  <Logo isDark />
                 </div>
-                <blockquote className="text-base sm:text-lg font-serif italic text-neutral-900 leading-relaxed">
-                  &ldquo;{settings.philosophy}&rdquo;
-                </blockquote>
-              </div>
-
-              {/* Stats / Numbers */}
-              <div className="grid grid-cols-3 gap-4 pt-4 border-t border-neutral-200">
-                <div className="space-y-1">
-                  <span className="text-2xl sm:text-3xl font-display font-bold text-neutral-900">
-                    {settings.stat_1_number || "35+"}
-                  </span>
-                  <p className="text-xs uppercase tracking-wider text-neutral-600 font-medium">
-                    {settings.stat_1_label || "Tamamlanan Proje"}
-                  </p>
-                </div>
-                <div className="space-y-1">
-                  <span className="text-2xl sm:text-3xl font-display font-bold text-neutral-900">
-                    {settings.stat_2_number || "10+"}
-                  </span>
-                  <p className="text-xs uppercase tracking-wider text-neutral-600 font-medium">
-                    {settings.stat_2_label || "Yıllık Deneyim"}
-                  </p>
-                </div>
-                <div className="space-y-1">
-                  <span className="text-2xl sm:text-3xl font-display font-bold text-neutral-900">
-                    {settings.stat_3_number || "100%"}
-                  </span>
-                  <p className="text-xs uppercase tracking-wider text-neutral-600 font-medium">
-                    {settings.stat_3_label || "Özgün Mimari"}
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 2: SERVICES */}
-          {activeTab === "services" && (
-            <div className="space-y-6 animate-fade-in">
-              <div className="space-y-2">
-                <h3 className="text-xl font-display font-semibold text-neutral-900">
-                  Mimari & İç Mimari Hizmet Alanlarımız
-                </h3>
-                <p className="text-sm text-neutral-600">
-                  Konsept geliştirmeden uygulama detaylarına kadar her ölçekte profesyonel mimari çözümler.
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-peak-brass">
+                  DOSYA // {settings.about_modal_tag || "Peak Mimarlık"}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {settings.services?.map((svc, idx) => (
-                  <div
-                    key={idx}
-                    className="p-5 rounded-xl border border-neutral-200 bg-neutral-50 hover:border-neutral-900 transition-all"
-                  >
-                    <div className="text-xs font-mono text-neutral-500 font-semibold mb-2">0{idx + 1}.</div>
-                    <h4 className="font-bold text-base text-neutral-900 mb-1.5">{svc.title}</h4>
-                    <p className="text-sm text-neutral-700 leading-relaxed">{svc.description}</p>
-                  </div>
-                ))}
-              </div>
+              <button
+                onClick={closeAbout}
+                className="md:hidden p-2 border border-peak-paper/25 text-peak-paper hover:bg-peak-brass hover:text-peak-blue transition-colors cursor-pointer"
+                aria-label="Kapat"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
-          )}
 
-          {/* TAB 3: CONTACT */}
-          {activeTab === "contact" && (
-            <div className="space-y-6 animate-fade-in">
-              <div>
-                <h3 className="text-xl font-display font-semibold text-neutral-900">
-                  Bizimle İletişime Geçin
-                </h3>
-                <p className="text-sm text-neutral-600 mt-1">
-                  Yeni bir proje, arazi analizi veya fikir alışverişi için bize doğrudan ulaşabilirsiniz.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                <div className="flex items-start gap-3.5 p-5 rounded-xl bg-neutral-50 border border-neutral-200">
-                  <Mail className="w-5 h-5 text-neutral-900 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-xs uppercase tracking-wider text-neutral-500 block font-semibold">E-Posta</span>
-                    <a href={`mailto:${settings.contact_email}`} className="text-neutral-900 font-medium hover:underline mt-0.5 block">
-                      {settings.contact_email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 p-5 rounded-xl bg-neutral-50 border border-neutral-200">
-                  <Phone className="w-5 h-5 text-neutral-900 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-xs uppercase tracking-wider text-neutral-500 block font-semibold">Telefon</span>
-                    <a href={`tel:${settings.contact_phone}`} className="text-neutral-900 font-medium hover:underline mt-0.5 block">
-                      {settings.contact_phone}
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Contact Form */}
-              <form onSubmit={handleContactSubmit} className="space-y-4 pt-2 border-t border-neutral-200" noValidate>
-                <div className="pt-2">
-                  <h4 className="text-base font-display font-semibold text-neutral-900">
-                    Mesaj Gönderin
-                  </h4>
-                  <p className="text-xs text-neutral-600 mt-0.5">
-                    Proje detaylarınızı veya randevu talebinizi aşağıdaki formdan iletebilirsiniz.
-                  </p>
-                </div>
-
-                {formStatus && (
-                  <div
-                    role="alert"
-                    className={`flex items-start gap-2.5 p-3.5 rounded-xl text-sm font-medium border ${
-                      formStatus.type === "success"
-                        ? "bg-green-50 text-green-800 border-green-200"
-                        : "bg-red-50 text-red-800 border-red-200"
+            {/* Vertical Section Index */}
+            <nav className="flex md:flex-col gap-2 overflow-x-auto md:overflow-visible pb-1 md:pb-0">
+              {tabs.map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-3.5 py-3 text-left font-mono text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer flex items-center gap-3 shrink-0 border ${
+                      active
+                        ? "bg-peak-paper text-peak-blue border-peak-brass font-semibold"
+                        : "bg-peak-navy/40 text-peak-paper/75 border-peak-paper/15 hover:text-peak-paper hover:border-peak-brass/60"
                     }`}
                   >
-                    {formStatus.type === "success" ? (
-                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-green-600" />
-                    ) : (
-                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
+                    <span
+                      aria-hidden="true"
+                      className={`text-[10px] font-semibold ${
+                        active ? "text-peak-brass" : "text-peak-brass/75"
+                      }`}
+                    >
+                      {tab.num}
+                    </span>
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Desktop Studio Contact Footer inside Dark Rail */}
+          <div className="hidden md:block p-8 border-t border-peak-paper/15 space-y-3 text-xs bg-peak-navy/40">
+            <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-peak-brass font-semibold">
+              OFİS KÜNYESİ
+            </div>
+            {settings.contact_address && (
+              <p className="text-peak-paper/80 leading-relaxed flex items-start gap-2">
+                <MapPin className="w-3.5 h-3.5 text-peak-brass shrink-0 mt-0.5" />
+                <span>{settings.contact_address}</span>
+              </p>
+            )}
+            {settings.contact_hours && (
+              <p className="text-peak-paper/70 font-mono text-[11px] flex items-start gap-2">
+                <Clock className="w-3.5 h-3.5 text-peak-brass shrink-0 mt-0.5" />
+                <span>{settings.contact_hours}</span>
+              </p>
+            )}
+            <div className="pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-peak-paper/50">
+              Peak Mimarlık © {new Date().getFullYear()}
+            </div>
+          </div>
+        </aside>
+
+        {/* RIGHT CONTENT PANE (Archival Drafting Sheet) */}
+        <div className="flex-1 flex flex-col min-h-0 bg-peak-card bg-pafta-grid">
+          {/* Desktop Top Bar */}
+          <div className="flex items-center justify-between px-6 sm:px-10 py-5 border-b border-peak-blue/20 bg-peak-surface/90 shrink-0">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-peak-brass font-semibold">
+                {activeTab === "about"
+                  ? "BÖLÜM 01 // KURUMSAL"
+                  : activeTab === "services"
+                  ? "BÖLÜM 02 // UZMANLIK"
+                  : "BÖLÜM 03 // İLETİŞİM"}
+              </span>
+              <h2
+                id="about-modal-title"
+                className="text-xl sm:text-2xl font-display font-semibold tracking-tight text-peak-blue mt-0.5"
+              >
+                {settings.about_modal_title || "Hakkımızda & İletişim"}
+              </h2>
+            </div>
+
+            <button
+              onClick={closeAbout}
+              className="hidden md:inline-flex items-center gap-2 px-3.5 py-2 border border-peak-blue/30 text-peak-blue hover:bg-peak-blue hover:text-peak-paper font-mono text-xs uppercase tracking-[0.18em] transition-colors cursor-pointer"
+              aria-label="Kapat"
+            >
+              <span>Kapat</span>
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Scrollable Body */}
+          <div className="flex-1 overflow-y-auto px-6 sm:px-10 py-8 space-y-8">
+            {/* TAB 1: ABOUT */}
+            {activeTab === "about" && (
+              <div className="space-y-8 animate-fade-in">
+                <div className="space-y-3">
+                  <h3 className="text-2xl sm:text-3xl font-display font-medium text-peak-blue leading-snug">
+                    {settings.about_subtitle}
+                  </h3>
+                  <div className="w-16 h-[3px] bg-peak-brass" />
+                </div>
+
+                {/* Stats Strip First for Editorial Punch */}
+                <div className="grid grid-cols-3 border-2 border-peak-blue bg-peak-card divide-x divide-peak-blue/20">
+                  <div className="p-4 sm:p-5">
+                    <span className="text-2xl sm:text-3xl font-display font-bold text-peak-blue block">
+                      {settings.stat_1_number || "35+"}
+                    </span>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-peak-slate mt-1">
+                      {settings.stat_1_label || "Tamamlanan Proje"}
+                    </p>
+                  </div>
+                  <div className="p-4 sm:p-5">
+                    <span className="text-2xl sm:text-3xl font-display font-bold text-peak-blue block">
+                      {settings.stat_2_number || "10+"}
+                    </span>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-peak-slate mt-1">
+                      {settings.stat_2_label || "Yıllık Deneyim"}
+                    </p>
+                  </div>
+                  <div className="p-4 sm:p-5">
+                    <span className="text-2xl sm:text-3xl font-display font-bold text-peak-brass block">
+                      {settings.stat_3_number || "100%"}
+                    </span>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-peak-slate mt-1">
+                      {settings.stat_3_label || "Özgün Mimari"}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-4 text-peak-slate leading-relaxed text-sm sm:text-base">
+                  <p>{settings.about_description_p1}</p>
+                  <p>{settings.about_description_p2}</p>
+                </div>
+
+                {/* Architectural Quote Block */}
+                <div className="p-6 sm:p-8 bg-peak-blue text-peak-paper border-l-4 border-peak-brass">
+                  <span className="font-mono text-[10px] tracking-[0.24em] uppercase text-peak-brass font-semibold block mb-3">
+                    TASARIM MANİFESTOSU
+                  </span>
+                  <blockquote className="text-base sm:text-lg font-serif italic text-peak-paper leading-relaxed">
+                    &ldquo;{settings.philosophy}&rdquo;
+                  </blockquote>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 2: SERVICES */}
+            {activeTab === "services" && (
+              <div className="space-y-6 animate-fade-in">
+                <div className="space-y-2">
+                  <h3 className="text-xl sm:text-2xl font-display font-semibold text-peak-blue">
+                    Mimari & İç Mimari Hizmet Alanlarımız
+                  </h3>
+                  <p className="text-sm text-peak-slate">
+                    Konsept geliştirmeden uygulama detaylarına kadar her ölçekte profesyonel mimari çözümler.
+                  </p>
+                </div>
+
+                <div className="divide-y divide-peak-blue/20 border-2 border-peak-blue bg-peak-card">
+                  {settings.services?.map((svc, idx) => (
+                    <div
+                      key={idx}
+                      className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6 hover:bg-peak-surface/60 transition-colors"
+                    >
+                      <span className="font-mono text-xs text-peak-brass font-semibold shrink-0 pt-0.5">
+                        0{idx + 1} //
+                      </span>
+                      <div className="space-y-1.5">
+                        <h4 className="font-display font-semibold text-base text-peak-blue">
+                          {svc.title}
+                        </h4>
+                        <p className="text-sm text-peak-slate leading-relaxed">
+                          {svc.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* TAB 3: CONTACT */}
+            {activeTab === "contact" && (
+              <div className="space-y-6 animate-fade-in">
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-display font-semibold text-peak-blue">
+                    Bizimle İletişime Geçin
+                  </h3>
+                  <p className="text-sm text-peak-slate mt-1">
+                    Yeni bir proje, arazi analizi veya fikir alışverişi için bize doğrudan ulaşabilirsiniz.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                  <div className="flex items-start gap-3.5 p-4 bg-peak-card border border-peak-blue/25">
+                    <Mail className="w-5 h-5 text-peak-brass shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-peak-slate block font-semibold">
+                        E-Posta
+                      </span>
+                      <a
+                        href={`mailto:${settings.contact_email}`}
+                        className="text-peak-blue font-medium hover:underline mt-0.5 block"
+                      >
+                        {settings.contact_email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5 p-4 bg-peak-card border border-peak-blue/25">
+                    <Phone className="w-5 h-5 text-peak-brass shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-peak-slate block font-semibold">
+                        Telefon
+                      </span>
+                      <a
+                        href={`tel:${settings.contact_phone}`}
+                        className="text-peak-blue font-mono text-xs font-medium hover:underline mt-1 block"
+                      >
+                        {settings.contact_phone}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Contact Form */}
+                <form
+                  onSubmit={handleContactSubmit}
+                  className="space-y-4 p-5 sm:p-6 bg-peak-card border-2 border-peak-blue"
+                  noValidate
+                >
+                  <div>
+                    <h4 className="text-base font-display font-semibold text-peak-blue">
+                      Mesaj Gönderin
+                    </h4>
+                    <p className="text-xs text-peak-slate mt-0.5">
+                      Proje detaylarınızı veya randevu talebinizi aşağıdaki formdan iletebilirsiniz.
+                    </p>
+                  </div>
+
+                  {formStatus && (
+                    <div
+                      role="alert"
+                      className={`flex items-start gap-2.5 p-3.5 text-sm font-medium border ${
+                        formStatus.type === "success"
+                          ? "bg-emerald-50 text-emerald-900 border-emerald-300"
+                          : "bg-red-50 text-red-900 border-red-300"
+                      }`}
+                    >
+                      {formStatus.type === "success" ? (
+                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
+                      ) : (
+                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-700" />
+                      )}
+                      <span>{formStatus.text}</span>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="contact-name"
+                        className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-peak-blue block"
+                      >
+                        Ad Soyad *
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="Adınız Soyadınız"
+                        className="w-full px-3.5 py-2.5 border border-peak-blue/30 bg-peak-paper text-sm text-peak-blue placeholder:text-peak-slate/60 focus:outline-none focus:border-peak-brass"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="contact-email"
+                        className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-peak-blue block"
+                      >
+                        E-Posta *
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="ornek@eposta.com"
+                        className="w-full px-3.5 py-2.5 border border-peak-blue/30 bg-peak-paper text-sm text-peak-blue placeholder:text-peak-slate/60 focus:outline-none focus:border-peak-brass"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="contact-phone"
+                        className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-peak-blue block"
+                      >
+                        Telefon *
+                      </label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        required
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder="05XX XXX XX XX"
+                        className="w-full px-3.5 py-2.5 border border-peak-blue/30 bg-peak-paper text-sm text-peak-blue placeholder:text-peak-slate/60 focus:outline-none focus:border-peak-brass"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="contact-subject"
+                        className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-peak-blue block"
+                      >
+                        Konu
+                      </label>
+                      <input
+                        id="contact-subject"
+                        type="text"
+                        value={formData.subject}
+                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                        placeholder="Villa Tasarımı, İç Mimari vb."
+                        className="w-full px-3.5 py-2.5 border border-peak-blue/30 bg-peak-paper text-sm text-peak-blue placeholder:text-peak-slate/60 focus:outline-none focus:border-peak-brass"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-message"
+                      className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-peak-blue block"
+                    >
+                      Mesajınız *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      required
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Projenizden veya talebinizden kısaca bahsedin..."
+                      className="w-full px-3.5 py-2.5 border border-peak-blue/30 bg-peak-paper text-sm text-peak-blue placeholder:text-peak-slate/60 focus:outline-none focus:border-peak-brass resize-y"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3 bg-peak-blue text-peak-paper font-mono text-xs font-semibold uppercase tracking-[0.2em] hover:bg-peak-navy shadow-[4px_4px_0px_#c88a2e] transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <Send className="w-3.5 h-3.5 text-peak-brass" />
+                    <span>{isSubmitting ? "Gönderiliyor..." : "Mesajı Gönder"}</span>
+                  </button>
+                </form>
+
+                {/* Social links */}
+                {(settings.instagram_url || settings.linkedin_url) && (
+                  <div className="flex flex-wrap items-center gap-3">
+                    {settings.instagram_url && (
+                      <a
+                        href={settings.instagram_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 border border-peak-blue/30 bg-peak-card font-mono text-xs uppercase tracking-[0.18em] font-semibold text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors"
+                      >
+                        <Instagram className="w-4 h-4" />
+                        <span>Instagram</span>
+                      </a>
                     )}
-                    <span>{formStatus.text}</span>
+                    {settings.linkedin_url && (
+                      <a
+                        href={settings.linkedin_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 border border-peak-blue/30 bg-peak-card font-mono text-xs uppercase tracking-[0.18em] font-semibold text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors"
+                      >
+                        <Linkedin className="w-4 h-4" />
+                        <span>LinkedIn</span>
+                      </a>
+                    )}
                   </div>
                 )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-name" className="text-xs font-semibold uppercase tracking-wider text-neutral-700 block">
-                      Ad Soyad *
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Adınız Soyadınız"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/20 focus:border-neutral-900"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-email" className="text-xs font-semibold uppercase tracking-wider text-neutral-700 block">
-                      E-Posta *
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="ornek@eposta.com"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/20 focus:border-neutral-900"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-phone" className="text-xs font-semibold uppercase tracking-wider text-neutral-700 block">
-                      Telefon *
-                    </label>
-                    <input
-                      id="contact-phone"
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="05XX XXX XX XX"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/20 focus:border-neutral-900"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-subject" className="text-xs font-semibold uppercase tracking-wider text-neutral-700 block">
-                      Konu
-                    </label>
-                    <input
-                      id="contact-subject"
-                      type="text"
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      placeholder="Villa Tasarımı, İç Mimari vb."
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/20 focus:border-neutral-900"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label htmlFor="contact-message" className="text-xs font-semibold uppercase tracking-wider text-neutral-700 block">
-                    Mesajınız *
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={4}
-                    required
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Projenizden veya talebinizden kısaca bahsedin..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/20 focus:border-neutral-900 resize-y"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-neutral-900 text-white text-xs font-bold uppercase tracking-widest hover:bg-black active:scale-95 transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>{isSubmitting ? "Gönderiliyor..." : "Mesajı Gönder"}</span>
-                </button>
-              </form>
-
-              {/* Social links */}
-              {(settings.instagram_url || settings.linkedin_url) && (
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  {settings.instagram_url && (
-                    <a
-                      href={settings.instagram_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-neutral-300 text-xs uppercase tracking-wider font-semibold text-neutral-900 hover:bg-neutral-900 hover:text-white transition-colors"
-                    >
-                      <Instagram className="w-4 h-4" />
-                      <span>Instagram</span>
-                    </a>
-                  )}
-                  {settings.linkedin_url && (
-                    <a
-                      href={settings.linkedin_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-neutral-300 text-xs uppercase tracking-wider font-semibold text-neutral-900 hover:bg-neutral-900 hover:text-white transition-colors"
-                    >
-                      <Linkedin className="w-4 h-4" />
-                      <span>LinkedIn</span>
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Modal Footer */}
-        <div className="p-4 sm:px-10 border-t border-neutral-200 bg-neutral-50 flex items-center justify-between text-xs text-neutral-600">
-          <span>Arch Studio Mimarlık © {new Date().getFullYear()}</span>
-          <button
-            onClick={closeAbout}
-            className="hover:text-neutral-900 underline uppercase tracking-wider font-semibold cursor-pointer"
-          >
-            Pencereyi Kapat
-          </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>
