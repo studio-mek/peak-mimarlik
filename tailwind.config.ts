@@ -11,46 +11,47 @@ const config: Config = {
     extend: {
       colors: {
         background: "var(--background)",
+        surface: "var(--surface)",
         foreground: "var(--foreground)",
-        cube: {
-          50: "#f8f9fa",
-          100: "#f1f3f5",
-          200: "#e9ecef",
-          300: "#dee2e6",
-          400: "#ced4da",
-          500: "#868e96",
-          600: "#495057",
-          700: "#343a40",
-          800: "#212529",
-          900: "#121416",
-          950: "#0a0b0c",
+        peak: {
+          paper: "#f4f1ea",
+          surface: "#ece7dc",
+          card: "#faf8f3",
+          border: "#cfc8b8",
+          blue: "#142b52",
+          navy: "#0e1f3d",
+          slate: "#475a77",
+          brass: "#c88a2e",
+          brassDark: "#a6701f",
         },
       },
       fontFamily: {
         sans: [
+          "var(--font-ibm-plex-sans)",
           "-apple-system",
           "BlinkMacSystemFont",
           '"Segoe UI"',
-          "Roboto",
-          '"Helvetica Neue"',
-          "Arial",
-          "sans-serif"
+          "sans-serif",
         ],
         display: [
-          '"Space Grotesk"',
-          "-apple-system",
-          "BlinkMacSystemFont",
-          '"Segoe UI"',
-          "Roboto",
-          "sans-serif"
+          "var(--font-space-grotesk)",
+          "var(--font-ibm-plex-sans)",
+          "sans-serif",
+        ],
+        mono: [
+          "var(--font-ibm-plex-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace",
         ],
         serif: [
-          '"Playfair Display"',
+          "var(--font-playfair)",
           "Georgia",
           "Cambria",
           '"Times New Roman"',
-          "serif"
-        ]
+          "serif",
+        ],
       },
       animation: {
         "fade-in": "fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
@@ -62,7 +63,7 @@ const config: Config = {
           "100%": { opacity: "1" },
         },
         scaleIn: {
-          "0%": { opacity: "0", transform: "scale(0.96)" },
+          "0%": { opacity: "0", transform: "scale(0.97)" },
           "100%": { opacity: "1", transform: "scale(1)" },
         },
       },
