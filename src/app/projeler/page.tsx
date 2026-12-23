@@ -17,6 +17,56 @@ const CATEGORIES: ProjectCategory[] = [
   "Kültürel & Kamusal",
 ];
 
+// Asymmetric 1960s Exhibition Grid rhythm:
+// Alternates 1 large dominant plate + 2 smaller staggered plates with intentional architectural whitespace voids.
+function getExhibitionSlotClasses(index: number): { card: string; aspect: string; isLarge: boolean } {
+  const slot = index % 6;
+  switch (slot) {
+    case 0:
+      // Row 1 Left: Large showcase (7 cols)
+      return {
+        card: "md:col-span-7",
+        aspect: "aspect-[16/11]",
+        isLarge: true,
+      };
+    case 1:
+      // Row 1 Right: Smaller companion with 1-col architectural void & downward stagger
+      return {
+        card: "md:col-span-4 md:col-start-9 md:mt-16",
+        aspect: "aspect-[4/3]",
+        isLarge: false,
+      };
+    case 2:
+      // Row 2 Left: Smaller vertical portrait plate
+      return {
+        card: "md:col-span-4 md:mt-2",
+        aspect: "aspect-[4/5]",
+        isLarge: false,
+      };
+    case 3:
+      // Row 2 Right: Large horizontal showcase with 1-col void
+      return {
+        card: "md:col-span-7 md:col-start-6 md:mt-10",
+        aspect: "aspect-[16/10]",
+        isLarge: true,
+      };
+    case 4:
+      // Row 3 Left: Medium-small plate
+      return {
+        card: "md:col-span-5 md:mt-4",
+        aspect: "aspect-[4/3]",
+        isLarge: false,
+      };
+    default:
+      // Row 3 Right: Medium-small plate with 2-col breathing space & stagger
+      return {
+        card: "md:col-span-5 md:col-start-8 md:mt-20",
+        aspect: "aspect-[16/11]",
+        isLarge: false,
+      };
+  }
+}
+
 export default function ProjectsPage() {
   const { openProject } = useModal();
   const { settings } = useSiteSettings();
@@ -43,121 +93,144 @@ export default function ProjectsPage() {
       ? projects
       : projects.filter((p) => p.category === activeCategory);
 
+  const countForCategory = (cat: ProjectCategory) =>
+    cat === "Tümü" ? projects.length : projects.filter((p) => p.category === cat).length;
+
   return (
-    <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-8 sm:py-14 space-y-12 sm:space-y-16 pb-28 text-neutral-900">
-      {/* Page Title & Category Filters */}
+    <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-8 sm:py-12 space-y-12 sm:space-y-16 pb-28 text-peak-blue">
+      {/* Page Title & Architectural Category Index */}
       <div className="space-y-6">
-        <div>
-          <span className="text-[11px] uppercase tracking-[0.25em] text-neutral-600 font-bold">
-            {settings.projects_page_tag || "Arch Studio Portfolyosu"}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-display font-semibold tracking-tight text-neutral-900 mt-1">
-            {settings.projects_page_title || "Projeler"}
-          </h1>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-peak-blue pb-5">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-peak-brass font-semibold">
+              SERGİ ARŞİVİ // {settings.projects_page_tag || "Peak Mimarlık Portfolyosu"}
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-display font-semibold tracking-tight text-peak-blue mt-1">
+              {settings.projects_page_title || "Projeler"}
+            </h1>
+          </div>
+          {!isLoading && (
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-peak-slate bg-peak-card border border-peak-blue/25 px-3.5 py-1.5 self-start sm:self-auto">
+              TOPLAM {String(filteredProjects.length).padStart(2, "0")} PAFTA
+            </span>
+          )}
         </div>
 
-        {/* Category Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-neutral-300">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider font-bold whitespace-nowrap transition-all cursor-pointer ${
-                activeCategory === cat
-                  ? "bg-neutral-900 text-white shadow-md"
-                  : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 bg-white border border-neutral-200"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Sharp Architectural Category Filter Bar with Counts */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          {CATEGORIES.map((cat) => {
+            const count = countForCategory(cat);
+            const isActive = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] font-semibold whitespace-nowrap transition-all cursor-pointer border inline-flex items-center gap-2 ${
+                  isActive
+                    ? "bg-peak-blue text-peak-paper border-peak-blue shadow-[3px_3px_0px_#c88a2e]"
+                    : "text-peak-slate hover:text-peak-blue hover:border-peak-blue bg-peak-card border-peak-border"
+                }`}
+              >
+                <span>{cat}</span>
+                {!isLoading && (
+                  <span className={`text-[10px] ${isActive ? "text-peak-brass" : "text-peak-slate/70"}`}>
+                    ({count})
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Projects Vertical Feed (Alt Alta Tek Görsel ve Başlık ile Sıralı) */}
-      <div className="space-y-16 sm:space-y-24">
-        {isLoading ? (
-          <div className="space-y-16 sm:space-y-24" aria-busy="true">
-            {[0, 1].map((idx) => (
-              <div key={idx} className="space-y-4 animate-pulse">
-                <div className="aspect-[16/10] sm:aspect-[21/9] w-full rounded-2xl sm:rounded-3xl bg-neutral-200" />
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pt-1 border-b border-neutral-200 pb-6">
-                  <div className="space-y-2 w-full max-w-xl">
-                    <div className="h-7 w-1/2 rounded bg-neutral-200" />
-                    <div className="h-4 w-3/4 rounded bg-neutral-100" />
-                  </div>
-                  <div className="h-4 w-28 rounded bg-neutral-200" />
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : filteredProjects.length === 0 ? (
-          <div className="py-20 text-center text-neutral-500 font-medium">
-            Bu kategoride henüz proje bulunmuyor.
-          </div>
-        ) : (
-          filteredProjects.map((project, index) => (
-            <article
-              key={project.id}
-              onClick={() => openProject(project)}
-              className="group cursor-pointer space-y-4"
-            >
-              {/* Single Hero Visual for the project */}
-              <div className="relative aspect-[16/10] sm:aspect-[21/9] w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-200 shadow-md">
-                <Image
-                  src={project.cover_image}
-                  alt={project.title}
-                  fill
-                  priority={index < 2}
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  sizes="(max-width: 1280px) 100vw, 1200px"
-                />
+      {/* Asymmetric Exhibition Grid (1 Large + 2 Smaller Staggered with Whitespace Voids) */}
+      {isLoading ? (
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 animate-pulse" aria-busy="true">
+          <div className="md:col-span-7 aspect-[16/11] bg-peak-surface border border-peak-border" />
+          <div className="md:col-span-4 md:col-start-9 md:mt-16 aspect-[4/3] bg-peak-surface border border-peak-border" />
+          <div className="md:col-span-4 aspect-[4/5] bg-peak-surface border border-peak-border" />
+          <div className="md:col-span-7 md:col-start-6 md:mt-10 aspect-[16/10] bg-peak-surface border border-peak-border" />
+        </div>
+      ) : filteredProjects.length === 0 ? (
+        <div className="py-20 text-center text-peak-slate font-mono text-xs uppercase tracking-widest border-2 border-dashed border-peak-border bg-peak-card">
+          Bu kategoride henüz proje bulunmuyor.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-y-16 md:gap-x-6 lg:gap-x-8 items-start">
+          {filteredProjects.map((project, index) => {
+            const slot = getExhibitionSlotClasses(index);
+            return (
+              <article
+                key={project.id}
+                onClick={() => openProject(project)}
+                className={`${slot.card} group cursor-pointer bg-peak-card border border-peak-blue/25 hover:border-peak-blue transition-colors`}
+              >
+                {/* Framed Architectural Plate */}
+                <div className="p-2.5 pb-0">
+                  <div className={`relative ${slot.aspect} w-full overflow-hidden bg-peak-navy`}>
+                    <Image
+                      src={project.cover_image}
+                      alt={project.title}
+                      fill
+                      priority={index < 2}
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      sizes={slot.isLarge ? "(max-width: 768px) 100vw, 58vw" : "(max-width: 768px) 100vw, 38vw"}
+                    />
 
-                {/* Gradient overlay & hover badge */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-6 sm:p-10">
-                  <div className="flex justify-between items-start">
-                    <span className="px-3.5 py-1 rounded-full text-[11px] uppercase tracking-widest font-bold bg-black/60 text-white backdrop-blur-md border border-white/20">
-                      {project.category}
-                    </span>
-                    <span className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all">
-                      <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform" />
-                    </span>
-                  </div>
+                    {/* Top Index Stamp & Action */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-peak-navy/80 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-4">
+                      <div className="flex justify-between items-start">
+                        <span className="px-2.5 py-1 bg-peak-blue text-peak-brass border border-peak-brass/80 font-mono text-[10px] font-semibold tracking-[0.22em]">
+                          NO. {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="w-8 h-8 bg-peak-blue/90 border border-peak-brass/80 flex items-center justify-center text-peak-paper group-hover:bg-peak-brass group-hover:text-peak-blue transition-colors">
+                          <ArrowUpRight className="w-4 h-4" />
+                        </span>
+                      </div>
 
-                  <div className="text-white space-y-1 max-w-2xl">
-                    <div className="text-xs tracking-widest uppercase text-white font-bold flex items-center gap-3">
-                      <span>{project.location}</span>
-                      <span>•</span>
-                      <span>{project.year}</span>
+                      <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-peak-paper font-semibold flex items-center gap-2">
+                        <span>{project.location}</span>
+                        <span className="text-peak-brass">/</span>
+                        <span>{project.year}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Title, Short Summary & Specs */}
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pt-1 border-b border-neutral-200 pb-6">
-                <div className="space-y-1 max-w-3xl">
-                  <h2 className="text-2xl sm:text-3xl font-display font-semibold text-neutral-900 group-hover:text-neutral-600 transition-colors">
+                {/* Specification Caption */}
+                <div className="p-4 sm:p-5 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
+                    <span className="text-peak-brass font-semibold">{project.category}</span>
+                    {project.area && (
+                      <span className="text-peak-slate bg-peak-surface border border-peak-border px-2 py-0.5">
+                        {project.area}
+                      </span>
+                    )}
+                  </div>
+
+                  <h2
+                    className={`${
+                      slot.isLarge ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
+                    } font-display font-semibold text-peak-blue group-hover:text-peak-brass transition-colors leading-snug`}
+                  >
                     {project.title}
                   </h2>
+
                   {project.summary && (
-                    <p className="text-sm sm:text-base text-neutral-700 font-normal leading-relaxed">
+                    <p
+                      className={`text-sm text-peak-slate leading-relaxed ${
+                        slot.isLarge ? "line-clamp-3" : "line-clamp-2"
+                      }`}
+                    >
                       {project.summary}
                     </p>
                   )}
                 </div>
-
-                <div className="flex items-center gap-4 text-xs font-mono text-neutral-600 shrink-0 mt-2 sm:mt-0 font-semibold">
-                  {project.area && <span>{project.area}</span>}
-                  <span className="uppercase text-[11px] font-bold text-neutral-900 tracking-widest group-hover:underline">
-                    Detayları Gör →
-                  </span>
-                </div>
-              </div>
-            </article>
-          ))
-        )}
-      </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

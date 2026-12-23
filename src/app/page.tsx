@@ -8,13 +8,14 @@ import { useSiteSettings } from "@/context/settings-context";
 import { getProjects } from "@/lib/data-service";
 import { sanitizeHeroHtml } from "@/lib/sanitize-html";
 import { Project } from "@/types";
-import { ArrowUpRight, ArrowRight, Sparkles, MapPin } from "lucide-react";
+import { ArrowUpRight, ArrowRight, MapPin } from "lucide-react";
 
 export default function HomePage() {
   const { openProject, openAbout } = useModal();
   const { settings } = useSiteSettings();
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [heroIndex, setHeroIndex] = useState(0);
 
   useEffect(() => {
     async function loadData() {
@@ -30,222 +31,406 @@ export default function HomePage() {
     loadData();
   }, []);
 
-  // Filter featured projects, or pick the first 3
-  const featuredProjects = projects.filter((p) => p.is_featured).slice(0, 3).length > 0
-    ? projects.filter((p) => p.is_featured).slice(0, 3)
-    : projects.slice(0, 3);
+  const featuredProjects =
+    projects.filter((p) => p.is_featured).slice(0, 3).length > 0
+      ? projects.filter((p) => p.is_featured).slice(0, 3)
+      : projects.slice(0, 3);
+
+  const activeHeroProject = featuredProjects[heroIndex] || featuredProjects[0];
 
   return (
-    <div className="space-y-24 sm:space-y-36 pb-20 text-neutral-900">
-      {/* 1. HERO SECTION */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-6 sm:pt-12">
-        <div className="max-w-4xl space-y-6">
-          {/* Dynamic Hero Badge */}
-          {settings.hero_badge && (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 text-xs font-semibold uppercase tracking-widest text-neutral-700 border border-neutral-300">
-              <span className="w-2 h-2 rounded-full bg-neutral-900" />
-              <span>{settings.hero_badge}</span>
+    <div className="space-y-24 sm:space-y-32 pb-24 text-peak-blue">
+      {/* 1. SPLIT EXHIBITION HERO — IMMEDIATE VISUAL + INTERACTIVE PAFTA SELECTOR */}
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-4 sm:pt-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-2 border-peak-blue bg-peak-card bg-pafta-grid">
+          {/* Left 5 Cols: Typographic Column & Vertical Rhythm */}
+          <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between gap-10 lg:border-r-2 border-peak-blue">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between border-b border-peak-blue/20 pb-3 font-mono text-[10px] uppercase tracking-[0.24em] text-peak-slate">
+                <span className="inline-flex items-center gap-2 font-semibold text-peak-blue">
+                  <span className="w-2 h-2 bg-peak-brass" />
+                  {settings.hero_badge || "Mimarlık & Tasarım Stüdyosu"}
+                </span>
+                <span>PAFTA // 01</span>
+              </div>
+
+              <h1
+                className="text-3xl sm:text-4xl xl:text-[2.85rem] font-display font-medium tracking-tight text-peak-blue leading-[1.1] [&_b]:!text-peak-brass [&_b]:font-serif [&_b]:italic"
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeHeroHtml(
+                    settings.hero_title_html ||
+                      "Yalın formlar, <br class='hidden sm:inline' /><b class='font-bold italic font-serif'>zamansız mekânlar</b> ve <br class='hidden sm:inline' />özgün mimari kimlik."
+                  ),
+                }}
+              />
+
+              {settings.hero_description && (
+                <p className="text-sm sm:text-base text-peak-slate leading-relaxed border-l-2 border-peak-brass pl-4">
+                  {settings.hero_description}
+                </p>
+              )}
             </div>
-          )}
 
-          {/* Dynamic Hero Title with Sanitized HTML Support */}
-          <h1
-            className="text-4xl sm:text-6xl lg:text-7xl font-display font-light tracking-tight text-neutral-900 leading-[1.1]"
-            dangerouslySetInnerHTML={{
-              __html: sanitizeHeroHtml(
-                settings.hero_title_html ||
-                  "Yalın formlar, <br class='hidden sm:inline' /><b class='font-bold italic font-serif text-black'>zamansız mekânlar</b> ve <br class='hidden sm:inline' />özgün mimari kimlik."
-              ),
-            }}
-          />
+            {/* Bottom Actions + Compact Metrics Strip */}
+            <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
+                <Link
+                  href="/projeler"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-peak-blue text-peak-paper font-mono font-semibold text-xs uppercase tracking-[0.2em] hover:bg-peak-navy transition-all shadow-[4px_4px_0px_#c88a2e] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#c88a2e] cursor-pointer"
+                >
+                  <span>{settings.hero_primary_btn_text || "Projeleri İncele"}</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-peak-brass" />
+                </Link>
 
-          {/* Dynamic Hero Description */}
-          {settings.hero_description && (
-            <p className="text-lg sm:text-xl text-neutral-700 font-normal max-w-2xl leading-relaxed pt-2">
-              {settings.hero_description}
-            </p>
-          )}
+                <button
+                  onClick={openAbout}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border-2 border-peak-blue text-peak-blue font-mono font-semibold text-xs uppercase tracking-[0.18em] hover:bg-peak-blue hover:text-peak-paper transition-colors cursor-pointer bg-peak-card"
+                >
+                  <span>{settings.hero_secondary_btn_text || "Hakkımızda & İletişim"}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-peak-brass" />
+                </button>
+              </div>
 
-          {/* Dynamic Hero Buttons */}
-          <div className="flex flex-wrap items-center gap-4 pt-4">
-            <Link
-              href="/projeler"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-neutral-900 text-white font-semibold text-xs uppercase tracking-widest rounded-full hover:bg-black active:scale-95 transition-all shadow-md cursor-pointer"
-            >
-              <span>{settings.hero_primary_btn_text || "Projeleri İncele"}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-white" />
-            </Link>
+              <div className="grid grid-cols-3 border-t border-peak-blue/20 pt-4 gap-3 font-mono">
+                <div>
+                  <span className="block text-xl font-display font-bold text-peak-blue">
+                    {settings.stat_1_number || "35+"}
+                  </span>
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-peak-slate">
+                    {settings.stat_1_label || "Proje"}
+                  </span>
+                </div>
+                <div className="border-l border-peak-border pl-3">
+                  <span className="block text-xl font-display font-bold text-peak-blue">
+                    {settings.stat_2_number || "10+"}
+                  </span>
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-peak-slate">
+                    {settings.stat_2_label || "Yıl"}
+                  </span>
+                </div>
+                <div className="border-l border-peak-border pl-3">
+                  <span className="block text-xl font-display font-bold text-peak-brass">
+                    {settings.stat_3_number || "100%"}
+                  </span>
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-peak-slate">
+                    {settings.stat_3_label || "Özgün"}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-            <button
-              onClick={openAbout}
-              className="inline-flex items-center gap-2 px-7 py-3.5 border-2 border-neutral-300 text-neutral-900 font-bold text-xs uppercase tracking-widest rounded-full hover:bg-neutral-100 active:scale-95 transition-all cursor-pointer bg-white"
-            >
-              <span>{settings.hero_secondary_btn_text || "Hakkımızda & İletişim"}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-neutral-900" />
-            </button>
+          {/* Right 7 Cols: Interactive Full-Bleed Architectural Plate */}
+          <div className="lg:col-span-7 flex flex-col bg-peak-navy border-t-2 lg:border-t-0 border-peak-blue">
+            {isLoading || !activeHeroProject ? (
+              <div className="flex-1 min-h-[360px] lg:min-h-[540px] bg-peak-surface animate-pulse" aria-busy="true" />
+            ) : (
+              <>
+                <div
+                  onClick={() => openProject(activeHeroProject)}
+                  className="relative flex-1 min-h-[340px] sm:min-h-[440px] lg:min-h-[490px] overflow-hidden group cursor-pointer"
+                >
+                  <Image
+                    src={activeHeroProject.cover_image}
+                    alt={activeHeroProject.title}
+                    fill
+                    priority
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-peak-navy/90 via-peak-navy/15 to-transparent flex flex-col justify-between p-5 sm:p-7">
+                    <div className="flex items-center justify-between">
+                      <span className="bg-peak-blue/90 border border-peak-brass/80 text-peak-paper font-mono text-[11px] uppercase tracking-[0.22em] px-3 py-1 font-semibold">
+                        VİTRİN // 0{heroIndex + 1}
+                      </span>
+                      <span className="w-10 h-10 bg-peak-blue/90 border border-peak-brass/80 text-peak-paper flex items-center justify-center group-hover:bg-peak-brass group-hover:text-peak-blue transition-colors">
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5 text-peak-paper max-w-xl">
+                      <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-peak-brass font-semibold">
+                        {activeHeroProject.category} • {activeHeroProject.location} •{" "}
+                        {activeHeroProject.year}
+                      </div>
+                      <h2 className="text-2xl sm:text-3xl font-display font-semibold tracking-tight">
+                        {activeHeroProject.title}
+                      </h2>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Interactive Hero Project Switcher Strip */}
+                {featuredProjects.length > 1 && (
+                  <div className="grid grid-cols-3 divide-x divide-peak-paper/15 bg-peak-blue border-t border-peak-brass/60">
+                    {featuredProjects.map((proj, idx) => {
+                      const isActive = idx === heroIndex;
+                      return (
+                        <button
+                          key={proj.id}
+                          type="button"
+                          onClick={() => setHeroIndex(idx)}
+                          className={`px-3 sm:px-4 py-3 text-left transition-colors cursor-pointer ${
+                            isActive
+                              ? "bg-peak-navy text-peak-paper border-t-2 border-t-peak-brass -mt-[1px]"
+                              : "text-peak-paper/65 hover:text-peak-paper hover:bg-peak-navy/50"
+                          }`}
+                        >
+                          <span className="block font-mono text-[10px] tracking-[0.2em] text-peak-brass">
+                            0{idx + 1}
+                          </span>
+                          <span className="block text-xs font-display font-medium truncate mt-0.5">
+                            {proj.title}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
+            )}
           </div>
         </div>
       </section>
 
-      {/* 2. FEATURED PROJECTS SHOWCASE (HERO VISUALS) */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-300 pb-4">
+      {/* 2. ARCHITECTURAL DISCIPLINES STRIP (1960s 4-COLUMN MODULAR INDEX) */}
+      {settings.services && settings.services.length > 0 && (
+        <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="border-y-2 border-peak-blue bg-peak-surface/60">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-peak-blue/20">
+              {settings.services.slice(0, 4).map((svc, idx) => (
+                <div
+                  key={idx}
+                  className="p-6 sm:p-7 space-y-2.5 hover:bg-peak-card transition-colors"
+                >
+                  <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-peak-brass font-semibold block">
+                    DİSİPLİN // 0{idx + 1}
+                  </span>
+                  <h3 className="font-display font-semibold text-base text-peak-blue leading-snug">
+                    {svc.title}
+                  </h3>
+                  <p className="text-xs text-peak-slate leading-relaxed line-clamp-3">
+                    {svc.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 3. EDITORIAL ASYMMETRIC PROJECT SHOWCASE (SPREAD + STAGGERED PAIR) */}
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 sm:space-y-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-peak-blue pb-5">
           <div>
-            <span className="text-[11px] uppercase tracking-[0.25em] text-neutral-600 font-bold">
-              {settings.featured_section_tag || "Seçili Çalışmalar"}
+            <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-peak-brass font-semibold">
+              SEÇKİ // {settings.featured_section_tag || "Seçili Çalışmalar"}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-display font-semibold tracking-tight text-neutral-900 mt-1">
+            <h2 className="text-2xl sm:text-4xl font-display font-semibold tracking-tight text-peak-blue mt-1">
               {settings.featured_section_title || "Öne Çıkan Projeler"}
             </h2>
           </div>
 
           <Link
             href="/projeler"
-            className="text-xs uppercase tracking-widest font-bold text-neutral-800 hover:text-black inline-flex items-center gap-1.5 transition-colors group"
+            className="font-mono text-xs uppercase tracking-[0.2em] font-semibold text-peak-blue hover:text-peak-brass inline-flex items-center gap-2 transition-colors group border border-peak-blue px-4 py-2 bg-peak-card"
           >
             <span>
               {settings.featured_view_all_text || "Tüm Projeleri Gör"}
               {!isLoading ? ` (${projects.length})` : ""}
             </span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5 text-peak-brass group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        {/* Featured Projects Grid */}
         {isLoading ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10" aria-busy="true">
-            <div className="lg:col-span-7 space-y-4 animate-pulse">
-              <div className="aspect-[16/11] rounded-2xl bg-neutral-200" />
-              <div className="h-4 w-32 rounded bg-neutral-200" />
-              <div className="h-7 w-2/3 rounded bg-neutral-200" />
-              <div className="h-4 w-full rounded bg-neutral-100" />
-            </div>
-            <div className="lg:col-span-5 flex flex-col justify-between gap-8 sm:gap-10 animate-pulse">
-              {[0, 1].map((idx) => (
-                <div key={idx} className="space-y-3">
-                  <div className="aspect-[16/10] rounded-2xl bg-neutral-200" />
-                  <div className="h-4 w-24 rounded bg-neutral-200" />
-                  <div className="h-6 w-1/2 rounded bg-neutral-200" />
-                </div>
-              ))}
+          <div className="space-y-12 animate-pulse" aria-busy="true">
+            <div className="h-[380px] bg-peak-surface border border-peak-border" />
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div className="md:col-span-5 h-[420px] bg-peak-surface" />
+              <div className="md:col-span-6 md:col-start-7 h-[340px] bg-peak-surface md:mt-16" />
             </div>
           </div>
         ) : featuredProjects.length === 0 ? (
-          <div className="py-16 text-center text-neutral-500 font-medium border border-dashed border-neutral-300 rounded-2xl">
+          <div className="py-16 text-center text-peak-slate font-mono text-xs uppercase tracking-widest border-2 border-dashed border-peak-border bg-peak-card">
             Henüz yayınlanmış proje bulunmuyor.
           </div>
         ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
-          {/* Main Large Hero Featured Project (7 cols) */}
-          {featuredProjects[0] && (
-            <div
-              onClick={() => openProject(featuredProjects[0])}
-              className="lg:col-span-7 group cursor-pointer space-y-4"
-            >
-              <div className="relative aspect-[16/11] rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-200 shadow-md">
-                <Image
-                  src={featuredProjects[0].cover_image}
-                  alt={featuredProjects[0].title}
-                  fill
-                  priority
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6 sm:p-8">
-                  <span className="inline-flex items-center gap-2 text-white text-xs font-bold uppercase tracking-widest bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
-                    <span>Detayları İncele</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-white" />
-                  </span>
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <div className="flex items-center justify-between text-xs text-neutral-600 font-bold uppercase tracking-widest">
-                  <span className="bg-neutral-100 px-2.5 py-0.5 rounded-full border border-neutral-300 text-neutral-800">
-                    {featuredProjects[0].category}
-                  </span>
-                  <span className="flex items-center gap-1 text-neutral-600">
-                    <MapPin className="w-3.5 h-3.5 text-neutral-900" />
-                    {featuredProjects[0].location}
-                  </span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-display font-semibold text-neutral-900 group-hover:text-neutral-600 transition-colors pt-1">
-                  {featuredProjects[0].title}
-                </h3>
-                <p className="text-sm text-neutral-700 font-normal line-clamp-2 pt-0.5 leading-relaxed">
-                  {featuredProjects[0].summary}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* Secondary Stacked Featured Projects (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-8 sm:gap-10">
-            {featuredProjects.slice(1, 3).map((proj) => (
-              <div
-                key={proj.id}
-                onClick={() => openProject(proj)}
-                className="group cursor-pointer space-y-3"
+          <div className="space-y-16 sm:space-y-24">
+            {/* Plate 01: Full-Width Architectural Dossier Spread (Image 8 cols + Spec Sheet 4 cols) */}
+            {featuredProjects[0] && (
+              <article
+                onClick={() => openProject(featuredProjects[0])}
+                className="group cursor-pointer grid grid-cols-1 lg:grid-cols-12 border border-peak-blue/30 hover:border-peak-blue bg-peak-card transition-colors"
               >
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-200 shadow-md">
-                  <Image
-                    src={proj.cover_image}
-                    alt={proj.title}
-                    fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
-                    <span className="inline-flex items-center gap-2 text-white text-xs font-bold uppercase tracking-widest bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20">
-                      <span>İncele</span>
-                      <ArrowUpRight className="w-3 h-3 text-white" />
-                    </span>
+                <div className="lg:col-span-8 p-3">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-peak-navy">
+                    <Image
+                      src={featuredProjects[0].cover_image}
+                      alt={featuredProjects[0].title}
+                      fill
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                    />
+                    <div className="absolute top-0 left-0 bg-peak-blue text-peak-paper px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.22em] border-r border-b border-peak-brass">
+                      PAFTA 01
+                    </div>
                   </div>
                 </div>
 
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-neutral-600">
-                    <span className="bg-neutral-100 px-2 py-0.5 rounded-full border border-neutral-300 text-neutral-800">
-                      {proj.category}
-                    </span>
-                    <span>{proj.year}</span>
+                <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between lg:border-l border-peak-blue/20 bg-peak-surface/40">
+                  <div className="space-y-4">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-peak-brass font-semibold">
+                      {featuredProjects[0].category}
+                    </div>
+                    <h3 className="text-2xl sm:text-3xl font-display font-semibold text-peak-blue group-hover:text-peak-brass transition-colors">
+                      {featuredProjects[0].title}
+                    </h3>
+                    <p className="text-sm text-peak-slate leading-relaxed">
+                      {featuredProjects[0].summary}
+                    </p>
                   </div>
-                  <h3 className="text-xl font-display font-semibold text-neutral-900 group-hover:text-neutral-600 transition-colors pt-0.5">
-                    {proj.title}
-                  </h3>
+
+                  <div className="space-y-4 pt-6 mt-6 border-t border-peak-border">
+                    <dl className="grid grid-cols-2 gap-3 font-mono text-xs">
+                      <div>
+                        <dt className="text-[10px] uppercase tracking-[0.18em] text-peak-slate">Konum</dt>
+                        <dd className="font-semibold text-peak-blue mt-0.5">{featuredProjects[0].location}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] uppercase tracking-[0.18em] text-peak-slate">Alan / Yıl</dt>
+                        <dd className="font-semibold text-peak-blue mt-0.5">
+                          {featuredProjects[0].area || "-"} • {featuredProjects[0].year}
+                        </dd>
+                      </div>
+                    </dl>
+                    <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] font-semibold text-peak-blue group-hover:text-peak-brass transition-colors">
+                      <span>Projeyi İncele</span>
+                      <ArrowUpRight className="w-4 h-4 text-peak-brass" />
+                    </span>
+                  </div>
                 </div>
+              </article>
+            )}
+
+            {/* Plates 02 & 03: Staggered Asymmetric Pair with Intentional Breathing Void */}
+            {featuredProjects.length > 1 && (
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
+                {/* Plate 02: Tall Portrait Left (5 cols) */}
+                {featuredProjects[1] && (
+                  <article
+                    onClick={() => openProject(featuredProjects[1])}
+                    className="md:col-span-5 group cursor-pointer bg-peak-card border border-peak-blue/25 hover:border-peak-blue transition-colors"
+                  >
+                    <div className="p-2.5 pb-0">
+                      <div className="relative aspect-[4/5] overflow-hidden bg-peak-navy">
+                        <Image
+                          src={featuredProjects[1].cover_image}
+                          alt={featuredProjects[1].title}
+                          fill
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, 42vw"
+                        />
+                        <div className="absolute top-0 left-0 bg-peak-blue text-peak-paper px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.22em] border-r border-b border-peak-brass">
+                          PAFTA 02
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-5 space-y-2">
+                      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-peak-slate">
+                        <span className="text-peak-brass font-semibold">{featuredProjects[1].category}</span>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-peak-brass" />
+                          {featuredProjects[1].location}
+                        </span>
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-display font-semibold text-peak-blue group-hover:text-peak-brass transition-colors">
+                        {featuredProjects[1].title}
+                      </h3>
+                      <p className="text-sm text-peak-slate line-clamp-2 leading-relaxed">
+                        {featuredProjects[1].summary}
+                      </p>
+                    </div>
+                  </article>
+                )}
+
+                {/* Plate 03: Wide Landscape Right, Offset Down with 1-Col Architectural Void */}
+                {featuredProjects[2] && (
+                  <article
+                    onClick={() => openProject(featuredProjects[2])}
+                    className="md:col-span-6 md:col-start-7 md:mt-20 group cursor-pointer bg-peak-card border border-peak-blue/25 hover:border-peak-blue transition-colors"
+                  >
+                    <div className="p-2.5 pb-0">
+                      <div className="relative aspect-[16/10] overflow-hidden bg-peak-navy">
+                        <Image
+                          src={featuredProjects[2].cover_image}
+                          alt={featuredProjects[2].title}
+                          fill
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                        <div className="absolute top-0 left-0 bg-peak-blue text-peak-paper px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.22em] border-r border-b border-peak-brass">
+                          PAFTA 03
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-5 sm:p-6 space-y-2">
+                      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-peak-slate">
+                        <span className="text-peak-brass font-semibold">{featuredProjects[2].category}</span>
+                        <span>
+                          {featuredProjects[2].location} • {featuredProjects[2].year}
+                        </span>
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-display font-semibold text-peak-blue group-hover:text-peak-brass transition-colors">
+                        {featuredProjects[2].title}
+                      </h3>
+                      <p className="text-sm text-peak-slate line-clamp-2 leading-relaxed">
+                        {featuredProjects[2].summary}
+                      </p>
+                    </div>
+                  </article>
+                )}
               </div>
-            ))}
+            )}
           </div>
-        </div>
         )}
       </section>
 
-      {/* 3. STUDIO MANIFESTO & PHILOSOPHY BANNER */}
+      {/* 4. SPLIT CUMHURIYET BLUE MANIFESTO SPREAD */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="rounded-3xl bg-neutral-100 border border-neutral-300 p-8 sm:p-14 lg:p-20 relative overflow-hidden shadow-sm text-neutral-900">
-          <div className="max-w-3xl space-y-6 relative z-10">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] font-bold text-neutral-700">
-              <Sparkles className="w-4 h-4 text-neutral-900" />
-              <span>{settings.manifesto_tag || "Mimarlık Yaklaşımı"}</span>
+        <div className="bg-peak-blue border-2 border-peak-blue relative overflow-hidden text-peak-paper shadow-[8px_8px_0px_#c88a2e]">
+          <span aria-hidden="true" className="absolute top-3 left-4 font-mono text-xs text-peak-brass/70">+</span>
+          <span aria-hidden="true" className="absolute top-3 right-4 font-mono text-xs text-peak-brass/70">+</span>
+          <span aria-hidden="true" className="absolute bottom-3 left-4 font-mono text-xs text-peak-brass/70">+</span>
+          <span aria-hidden="true" className="absolute bottom-3 right-4 font-mono text-xs text-peak-brass/70">+</span>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16 space-y-6 lg:border-r border-peak-paper/15">
+              <div className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.26em] font-semibold text-peak-brass">
+                <span className="w-6 h-[2px] bg-peak-brass" />
+                <span>MANİFESTO // {settings.manifesto_tag || "Mimarlık Yaklaşımı"}</span>
+              </div>
+
+              <blockquote className="text-2xl sm:text-3xl lg:text-4xl font-display font-normal text-peak-paper leading-snug border-l-4 border-peak-brass pl-6">
+                &ldquo;{settings.manifesto_quote || settings.philosophy}&rdquo;
+              </blockquote>
             </div>
 
-            <blockquote className="text-2xl sm:text-4xl font-display font-normal text-neutral-900 leading-snug">
-              &ldquo;{settings.manifesto_quote || settings.philosophy}&rdquo;
-            </blockquote>
+            <div className="lg:col-span-5 p-8 sm:p-12 lg:p-16 flex flex-col justify-between gap-8 bg-peak-navy/40">
+              <p className="text-sm sm:text-base text-peak-paper/80 leading-relaxed font-normal">
+                {settings.manifesto_body || settings.about_description_p1}
+              </p>
 
-            <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-normal">
-              {settings.manifesto_body || settings.about_description_p1}
-            </p>
-
-            <div className="pt-4">
-              <button
-                onClick={openAbout}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-neutral-900 text-white font-bold text-xs uppercase tracking-widest rounded-full hover:bg-black active:scale-95 transition-all cursor-pointer shadow-md"
-              >
-                <span>{settings.manifesto_btn_text || "Hakkımızda & Ekibimiz"}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-white" />
-              </button>
+              <div className="space-y-4">
+                <div className="h-[1px] bg-peak-paper/20" />
+                <button
+                  onClick={openAbout}
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-peak-paper text-peak-blue font-mono font-semibold text-xs uppercase tracking-[0.2em] hover:bg-peak-brass hover:text-peak-paper transition-colors cursor-pointer"
+                >
+                  <span>{settings.manifesto_btn_text || "Hakkımızda & Ekibimiz"}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
