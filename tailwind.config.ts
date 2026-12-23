@@ -27,26 +27,26 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          "var(--font-ibm-plex-sans)",
+          '"IBM Plex Sans"',
           "-apple-system",
           "BlinkMacSystemFont",
           '"Segoe UI"',
           "sans-serif",
         ],
         display: [
-          "var(--font-space-grotesk)",
-          "var(--font-ibm-plex-sans)",
+          '"Space Grotesk"',
+          '"IBM Plex Sans"',
           "sans-serif",
         ],
         mono: [
-          "var(--font-ibm-plex-mono)",
+          '"IBM Plex Mono"',
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",
           "monospace",
         ],
         serif: [
-          "var(--font-playfair)",
+          '"Playfair Display"',
           "Georgia",
           "Cambria",
           '"Times New Roman"',
