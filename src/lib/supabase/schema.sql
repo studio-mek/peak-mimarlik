@@ -1,5 +1,5 @@
 -- =========================================================
--- ARCH STUDIO MİMARLIK - SUPABASE DATABASE SCHEMA
+-- PEAK MİMARLIK - SUPABASE DATABASE SCHEMA
 -- Bu scripti Supabase Dashboard -> SQL Editor kısmına yapıştırıp "Run" edebilirsiniz.
 -- =========================================================
 

@@ -1,13 +1,13 @@
-# ARCH STUDIO - Mimarlık & Tasarım Stüdyosu Web Sitesi
+# PEAK MİMARLIK - Mimarlık & Tasarım Stüdyosu Web Sitesi
 
-**Arch Studio** mimarlık ve tasarım ofisi için geliştirilmiş çağdaş, minimalist, yüksek performanslı ve yönetilebilir 3 sayfalık web sitesi.
+**Peak Mimarlık** mimarlık ve tasarım ofisi için geliştirilmiş çağdaş, minimalist, yüksek performanslı ve yönetilebilir 3 sayfalık web sitesi.
 
 ---
 
 ## ✨ Özellikler
 
 - **Mimari Minimalizm:** Bauhaus & İskandinav esintili ferah, göz yormayan, sade ve prestijli tasarım dili.
-- **Header:** Sol tarafta Arch Studio geometrik mimari logosu, sağ tarafta *Projeler* ve *Hakkımızda* bağlantıları.
+- **Header:** Sol tarafta Peak Mimarlık geometrik mimari logosu, sağ tarafta *Projeler* ve *Hakkımızda* bağlantıları.
 - **Ana Sayfa:** Mimari vizyon ve manifesto, özenle yerleştirilmiş yüksek çözünürlüklü öne çıkan projeler ve hızlı pop-up etkileşimi.
 - **Hakkımızda & İletişim Pop-up:** Tıklandığında açılan pürüzsüz modal penceresi; tasarım felsefesi, hizmet alanları, ofis adresi, telefon, e-posta, çalışma saatleri ve interaktif danışmanlık/mesaj formu.
 - **Projeler Sayfası:** Alt alta tek görsel ve başlık ile akıcı şekilde sıralanan projeler listesi, anlık kategori filtreleme (Konut, Ticari, İç Mimari, Villa, Kültürel & Kamusal).

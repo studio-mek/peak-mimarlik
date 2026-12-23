@@ -2,15 +2,15 @@ import { Project, SiteSettings } from "@/types";
 
 export const INITIAL_SITE_SETTINGS: SiteSettings = {
   // 1. Header & Marka
-  brand_name_main: "ARCH",
-  brand_name_sub: "PROJE",
+  brand_name_main: "PEAK",
+  brand_name_sub: "MİMARLIK",
   nav_projects_label: "Projeler",
   nav_about_label: "Hakkımızda",
 
   // 2. Ana Sayfa - Hero
   hero_badge: "Mimarlık & Tasarım Stüdyosu",
   hero_title_html: "Yalın formlar, <br class='hidden sm:inline' /><b class='font-bold italic font-serif text-black'>zamansız mekânlar</b> ve <br class='hidden sm:inline' />özgün mimari kimlik.",
-  hero_description: "Arch Studio; ışık, malzeme ve topoğrafyanın dingin dengesini arayan çağdaş bir mimarlık pratiğidir.",
+  hero_description: "Peak Mimarlık; ışık, malzeme ve topoğrafyanın dingin dengesini arayan çağdaş bir mimarlık pratiğidir.",
   hero_primary_btn_text: "Projeleri İncele",
   hero_secondary_btn_text: "Hakkımızda & İletişim",
 
@@ -24,19 +24,19 @@ export const INITIAL_SITE_SETTINGS: SiteSettings = {
   manifesto_btn_text: "Hakkımızda & Ekibimiz",
 
   // 4. Projeler Sayfası
-  projects_page_tag: "Arch Studio Portfolyosu",
+  projects_page_tag: "Peak Mimarlık Portfolyosu",
   projects_page_title: "Projeler",
 
   // 5. Hakkımızda Pop-up
-  about_modal_tag: "Arch Studio Mimarlık",
+  about_modal_tag: "Peak Mimarlık",
   about_modal_title: "Hakkımızda & İletişim",
   about_tab1_label: "Felsefe & Vizyon",
   about_tab2_label: "Hizmetlerimiz",
   about_tab3_label: "İletişim & Randevu",
-  about_title: "ARCH STUDIO MİMARLIK",
+  about_title: "PEAK MİMARLIK",
   about_subtitle: "Mekânın doğasını, ışık ve malzemenin yalın dengesiyle yeniden tanımlıyoruz.",
   about_description_p1: 
-    "Arch Studio; çağdaş mimarlık, iç mekân tasarımı ve kentsel ölçekte yenilikçi mekânsal çözümler üreten bir mimarlık ve tasarım stüdyosudur. Kurulduğumuz günden bu yana, her projenin kendi bağlamı, topoğrafyası ve kullanıcısının yaşam pratikleriyle kurduğu özgün diyaloğa odaklanıyoruz.",
+    "Peak Mimarlık; çağdaş mimarlık, iç mekân tasarımı ve kentsel ölçekte yenilikçi mekânsal çözümler üreten bir mimarlık ve tasarım stüdyosudur. Kurulduğumuz günden bu yana, her projenin kendi bağlamı, topoğrafyası ve kullanıcısının yaşam pratikleriyle kurduğu özgün diyaloğa odaklanıyoruz.",
   about_description_p2: 
     "Tasarım felsefemiz; fazlalıklardan arındırılmış yalın formlar, zamansız malzeme seçkileri ve doğal ışığın heykelsi kullanımı üzerine inşa edilmiştir. Konsept eskizinden anahtar teslim şantiye yönetimine kadar tüm süreçleri titizlikle yürütüyoruz.",
   philosophy: "Mimarlık, sadece yapı inşa etmek değil; insan ruhuna dokunan, zamanla olgunlaşan dingin yaşam alanları kurgulamaktır.",
@@ -68,17 +68,17 @@ export const INITIAL_SITE_SETTINGS: SiteSettings = {
   ],
 
   // 7. İletişim & Sosyal Medya
-  contact_email: "info@archstudio.com",
+  contact_email: "info@peakmimarlik.com",
   contact_phone: "+90 (212) 450 80 90",
   contact_address: "Levent Mah. Cömert Sok. No: 14/2, Beşiktaş / İstanbul",
   contact_hours: "Pazartesi – Cuma: 09:00 – 18:30",
-  instagram_url: "https://instagram.com/archstudio",
-  linkedin_url: "https://linkedin.com/company/archstudio",
+  instagram_url: "https://instagram.com/peakmimarlik",
+  linkedin_url: "https://linkedin.com/company/peakmimarlik",
   maps_url: "https://maps.google.com/?q=Levent+Besiktas+Istanbul",
 
   // 8. Footer
   footer_description: "Mekânın doğasını, ışık ve malzemenin yalın dengesiyle yeniden tanımlayan çağdaş mimarlık ve tasarım stüdyosu.",
-  footer_copyright: "Arch Studio Mimarlık. Tüm hakları saklıdır."
+  footer_copyright: "Peak Mimarlık. Tüm hakları saklıdır."
 };
 
 export const INITIAL_PROJECTS: Project[] = [

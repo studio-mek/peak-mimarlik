@@ -27,7 +27,7 @@ export default function AdminDashboardPage() {
   }, []);
 
   const handleResetData = async () => {
-    if (confirm("Tüm projeleri varsayılan Arch Studio mimari portfolyo verilerine sıfırlamak istediğinize emin misiniz?")) {
+    if (confirm("Tüm projeleri varsayılan Peak Mimarlık portfolyo verilerine sıfırlamak istediğinize emin misiniz?")) {
       await resetProjectsToInitial();
       const p = await getProjects();
       setProjects(p);
@@ -45,7 +45,7 @@ export default function AdminDashboardPage() {
             Genel Bakış & İstatistikler
           </h1>
           <p className="text-xs text-neutral-600 font-medium mt-1">
-            Arch Studio içerik durumu ve hızlı işlemler
+            Peak Mimarlık içerik durumu ve hızlı işlemler
           </p>
         </div>
 
@@ -180,7 +180,7 @@ export default function AdminDashboardPage() {
       {/* Quick Tools */}
       <div className="pt-6 border-t border-neutral-200 flex items-center justify-between">
         <span className="text-xs text-neutral-500 font-medium">
-          Arch Studio v1.0 • Vercel Ready
+          Peak Mimarlık v1.0 • Vercel Ready
         </span>
         <button
           onClick={handleResetData}

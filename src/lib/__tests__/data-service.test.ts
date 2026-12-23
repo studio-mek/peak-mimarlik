@@ -77,11 +77,11 @@ describe("data-service (local fallback mode)", () => {
     const initial = await getSiteSettings();
     expect(initial.brand_name_main).toBe(INITIAL_SITE_SETTINGS.brand_name_main);
 
-    const modified = { ...initial, brand_name_main: "ARCH STUDIO" };
+    const modified = { ...initial, brand_name_main: "PEAK MİMARLIK" };
     await saveSiteSettings(modified);
 
     const reloaded = await getSiteSettings();
-    expect(reloaded.brand_name_main).toBe("ARCH STUDIO");
+    expect(reloaded.brand_name_main).toBe("PEAK MİMARLIK");
   });
 
   it("submits and retrieves contact messages", async () => {

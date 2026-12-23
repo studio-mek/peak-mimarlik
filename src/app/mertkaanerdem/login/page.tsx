@@ -63,7 +63,7 @@ export default function AdminLoginPage() {
             <p className="text-xs text-neutral-600 font-medium">
               {isResetMode
                 ? "Kayıtlı yönetici e-posta adresinizi girin, size sıfırlama bağlantısı gönderelim."
-                : "Arch Studio web sitesi içerik ve portfolyo yönetim sistemi"}
+                : "Peak Mimarlık web sitesi içerik ve portfolyo yönetim sistemi"}
             </p>
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function AdminLoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ornek@archstudio.com"
+                  placeholder="ornek@peakmimarlik.com"
                   className="w-full px-4 py-3 pl-10 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900 transition"
                 />
                 <Mail className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -138,7 +138,7 @@ export default function AdminLoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ornek@archstudio.com"
+                  placeholder="ornek@peakmimarlik.com"
                   className="w-full px-4 py-3 pl-10 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900 transition"
                 />
                 <Mail className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />

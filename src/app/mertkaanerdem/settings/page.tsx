@@ -235,7 +235,7 @@ export default function AdminSettingsPage() {
                 rows={3}
                 value={settings.hero_description || ""}
                 onChange={(e) => setSettings({ ...settings, hero_description: e.target.value })}
-                placeholder="Arch Studio; ışık, malzeme ve topoğrafyanın dingin dengesini arayan çağdaş bir mimarlık pratiğidir."
+                placeholder="Peak Mimarlık; ışık, malzeme ve topoğrafyanın dingin dengesini arayan çağdaş bir mimarlık pratiğidir."
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900 leading-relaxed"
               />
             </div>
@@ -410,7 +410,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.brand_name_main || ""}
                   onChange={(e) => setSettings({ ...settings, brand_name_main: e.target.value })}
-                  placeholder="ARCH"
+                  placeholder="PEAK"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -423,7 +423,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.brand_name_sub || ""}
                   onChange={(e) => setSettings({ ...settings, brand_name_sub: e.target.value })}
-                  placeholder="PROJE"
+                  placeholder="MİMARLIK"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -470,7 +470,7 @@ export default function AdminSettingsPage() {
                     type="text"
                     value={settings.projects_page_tag || ""}
                     onChange={(e) => setSettings({ ...settings, projects_page_tag: e.target.value })}
-                    placeholder="Arch Studio Portfolyosu"
+                    placeholder="Peak Mimarlık Portfolyosu"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                   />
                 </div>
@@ -515,7 +515,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.about_modal_tag || ""}
                   onChange={(e) => setSettings({ ...settings, about_modal_tag: e.target.value })}
-                  placeholder="Arch Studio Mimarlık"
+                  placeholder="Peak Mimarlık"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -741,7 +741,7 @@ export default function AdminSettingsPage() {
                   type="email"
                   value={settings.contact_email || ""}
                   onChange={(e) => setSettings({ ...settings, contact_email: e.target.value })}
-                  placeholder="info@archstudio.com"
+                  placeholder="info@peakmimarlik.com"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -769,7 +769,7 @@ export default function AdminSettingsPage() {
                   type="url"
                   value={settings.instagram_url || ""}
                   onChange={(e) => setSettings({ ...settings, instagram_url: e.target.value })}
-                  placeholder="https://instagram.com/archstudio"
+                  placeholder="https://instagram.com/peakmimarlik"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-xs font-mono text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -782,7 +782,7 @@ export default function AdminSettingsPage() {
                   type="url"
                   value={settings.linkedin_url || ""}
                   onChange={(e) => setSettings({ ...settings, linkedin_url: e.target.value })}
-                  placeholder="https://linkedin.com/company/archstudio"
+                  placeholder="https://linkedin.com/company/peakmimarlik"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-xs font-mono text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -825,7 +825,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.footer_copyright || ""}
                 onChange={(e) => setSettings({ ...settings, footer_copyright: e.target.value })}
-                placeholder="Arch Studio Mimarlık. Tüm hakları saklıdır."
+                placeholder="Peak Mimarlık. Tüm hakları saklıdır."
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
               />
             </div>

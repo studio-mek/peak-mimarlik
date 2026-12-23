@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Copy, Check, ExternalLink, Database } from "lucide-react";
 
 const SQL_SCHEMA = `-- =========================================================
--- ARCH STUDIO MİMARLIK - SUPABASE DATABASE SCHEMA
+-- PEAK MİMARLIK - SUPABASE DATABASE SCHEMA
 -- Bu scripti Supabase Dashboard -> SQL Editor kısmına yapıştırıp "Run" edebilirsiniz.
 -- =========================================================
 
@@ -94,7 +94,7 @@ export default function SupabaseGuidePage() {
           Supabase & Vercel Kurulum Rehberi
         </h1>
         <p className="text-xs text-neutral-600 font-medium mt-1">
-          Arch Studio web sitesini Supabase PostgreSQL veritabanına ve Vercel platformuna bağlama adımları
+          Peak Mimarlık web sitesini Supabase PostgreSQL veritabanına ve Vercel platformuna bağlama adımları
         </p>
       </div>
 
@@ -119,7 +119,7 @@ export default function SupabaseGuidePage() {
             >
               supabase.com <ExternalLink className="w-3 h-3" />
             </a>{" "}
-            adresine gidin, ücretsiz bir hesap oluşturun ve <strong>&ldquo;Arch Studio&rdquo;</strong> adında yeni bir proje başlatın.
+            adresine gidin, ücretsiz bir hesap oluşturun ve <strong>&ldquo;Peak Mimarlık&rdquo;</strong> adında yeni bir proje başlatın.
           </p>
         </div>
 

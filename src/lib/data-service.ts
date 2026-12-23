@@ -2,9 +2,9 @@ import { Project, SiteSettings, ContactMessage } from "@/types";
 import { INITIAL_PROJECTS, INITIAL_SITE_SETTINGS } from "./mock-data";
 import { supabase, isSupabaseConfigured } from "./supabase/client";
 
-const LOCAL_STORAGE_PROJECTS_KEY = "arch_studio_local_projects";
-const LOCAL_STORAGE_SETTINGS_KEY = "arch_studio_local_settings";
-const LOCAL_STORAGE_MESSAGES_KEY = "arch_studio_local_messages";
+const LOCAL_STORAGE_PROJECTS_KEY = "peak_mimarlik_local_projects";
+const LOCAL_STORAGE_SETTINGS_KEY = "peak_mimarlik_local_settings";
+const LOCAL_STORAGE_MESSAGES_KEY = "peak_mimarlik_local_messages";
 
 // --- PROJELER SERVİSİ ---
 

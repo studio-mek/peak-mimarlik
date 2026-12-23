@@ -35,7 +35,7 @@ function SettingsConsumer() {
       <span data-testid="loading-state">{isLoading ? "loading" : "ready"}</span>
       <span data-testid="company-name">{settings.brand_name_main}</span>
       <button
-        onClick={() => updateSettings({ ...settings, brand_name_main: "UPDATED ARCH" })}
+        onClick={() => updateSettings({ ...settings, brand_name_main: "UPDATED PEAK" })}
       >
         Update Name
       </button>
@@ -113,7 +113,7 @@ describe("SettingsContext", () => {
       await user.click(screen.getByText("Update Name"));
     });
 
-    expect(screen.getByTestId("company-name")).toHaveTextContent("UPDATED ARCH");
+    expect(screen.getByTestId("company-name")).toHaveTextContent("UPDATED PEAK");
   });
 
   it("throws when useSiteSettings is used outside SettingsProvider", () => {

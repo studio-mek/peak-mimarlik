@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { supabase, isSupabaseConfigured } from "./supabase/client";
 
-const ADMIN_AUTH_KEY = "arch_studio_admin_authenticated";
+const ADMIN_AUTH_KEY = "peak_mimarlik_admin_authenticated";
 
 export function useAdminAuth() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);

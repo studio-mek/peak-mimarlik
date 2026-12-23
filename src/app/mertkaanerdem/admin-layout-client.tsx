@@ -61,7 +61,7 @@ export function AdminLayoutClient({ children }: { children: React.ReactNode }) {
         <div className="flex items-center gap-3">
           <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" />
           <span className="text-xs font-bold uppercase tracking-wider text-neutral-900">
-            Arch Studio Yönetim Paneli
+            Peak Mimarlık Yönetim Paneli
           </span>
           <span
             className={`text-[11px] px-2.5 py-0.5 rounded-full font-mono font-semibold ${

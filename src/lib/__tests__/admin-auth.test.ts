@@ -32,21 +32,21 @@ describe("useAdminAuth (fallback mode)", () => {
 
     let badResult: { success: boolean; error?: string } | undefined;
     await act(async () => {
-      badResult = await result.current.login("admin@archstudio.com", "wrong");
+      badResult = await result.current.login("admin@peakmimarlik.com", "wrong");
     });
     expect(badResult?.success).toBe(false);
     expect(result.current.isAuthenticated).toBe(false);
 
     let goodResult: { success: boolean; error?: string } | undefined;
     await act(async () => {
-      goodResult = await result.current.login("admin@archstudio.com", "secret123");
+      goodResult = await result.current.login("admin@peakmimarlik.com", "secret123");
     });
     expect(goodResult?.success).toBe(true);
     expect(result.current.isAuthenticated).toBe(true);
   });
 
   it("clears auth state and redirects to /mertkaanerdem/login on logout", async () => {
-    localStorage.setItem("arch_studio_admin_authenticated", "true");
+    localStorage.setItem("peak_mimarlik_admin_authenticated", "true");
     const { result } = renderHook(() => useAdminAuth());
 
     await waitFor(() => expect(result.current.isAuthenticated).toBe(true));
@@ -56,7 +56,7 @@ describe("useAdminAuth (fallback mode)", () => {
     });
 
     expect(result.current.isAuthenticated).toBe(false);
-    expect(localStorage.getItem("arch_studio_admin_authenticated")).toBeNull();
+    expect(localStorage.getItem("peak_mimarlik_admin_authenticated")).toBeNull();
     expect(mockPush).toHaveBeenCalledWith("/mertkaanerdem/login");
   });
 

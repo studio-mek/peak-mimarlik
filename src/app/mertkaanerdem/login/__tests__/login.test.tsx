@@ -51,7 +51,7 @@ describe("AdminLoginPage", () => {
 
     renderLogin();
 
-    await user.type(screen.getByPlaceholderText("ornek@archstudio.com"), "admin@archstudio.com");
+    await user.type(screen.getByPlaceholderText("ornek@peakmimarlik.com"), "admin@peakmimarlik.com");
     await user.type(screen.getByPlaceholderText("Şifrenizi girin"), "wrongpass");
     await user.click(screen.getByRole("button", { name: /Yönetici Paneline Gir/i }));
 
@@ -67,12 +67,12 @@ describe("AdminLoginPage", () => {
 
     renderLogin();
 
-    await user.type(screen.getByPlaceholderText("ornek@archstudio.com"), "admin@archstudio.com");
+    await user.type(screen.getByPlaceholderText("ornek@peakmimarlik.com"), "admin@peakmimarlik.com");
     await user.type(screen.getByPlaceholderText("Şifrenizi girin"), "correctpass");
     await user.click(screen.getByRole("button", { name: /Yönetici Paneline Gir/i }));
 
     await waitFor(() => {
-      expect(mockLogin).toHaveBeenCalledWith("admin@archstudio.com", "correctpass");
+      expect(mockLogin).toHaveBeenCalledWith("admin@peakmimarlik.com", "correctpass");
       expect(mockPush).toHaveBeenCalledWith("/mertkaanerdem");
     });
   });
@@ -84,11 +84,11 @@ describe("AdminLoginPage", () => {
     renderLogin();
 
     await user.click(screen.getByRole("button", { name: /Şifremi Unuttum/i }));
-    await user.type(screen.getByPlaceholderText("ornek@archstudio.com"), "admin@archstudio.com");
+    await user.type(screen.getByPlaceholderText("ornek@peakmimarlik.com"), "admin@peakmimarlik.com");
     await user.click(screen.getByRole("button", { name: /Sıfırlama Bağlantısı Gönder/i }));
 
     await waitFor(() => {
-      expect(mockResetPassword).toHaveBeenCalledWith("admin@archstudio.com");
+      expect(mockResetPassword).toHaveBeenCalledWith("admin@peakmimarlik.com");
       expect(
         screen.getByText(/Şifre sıfırlama bağlantısı e-posta adresinize gönderildi/i)
       ).toBeInTheDocument();
