@@ -1,0 +1,26 @@
+<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .cube-stroke { stroke: #171717; }
+    .cube-fill { fill: rgba(23, 23, 23, 0.18); }
+    @media (prefers-color-scheme: dark) {
+      .cube-stroke { stroke: #f5f5f5; }
+      .cube-fill { fill: rgba(245, 245, 245, 0.22); }
+    }
+  </style>
+  <path
+    d="M16 3L28 10V22L16 29L4 22V10L16 3Z"
+    class="cube-stroke"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M16 3V16M16 16V29M16 16L28 10M16 16L4 10"
+    class="cube-stroke"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <polygon
+    points="16,10 22,13.5 22,20.5 16,24 10,20.5 10,13.5"
+    class="cube-fill"
+  />
+</svg>
