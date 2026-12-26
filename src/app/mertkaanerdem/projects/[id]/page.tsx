@@ -213,7 +213,7 @@ export default function ProjectFormPage() {
                 required
                 value={formData.title || ""}
                 onChange={handleTitleChange}
-                placeholder="Örn: Villa Monolit"
+                placeholder="Örn: Ayvalık Taş Evi"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
               />
             </div>
@@ -246,7 +246,7 @@ export default function ProjectFormPage() {
                 required
                 value={formData.slug || ""}
                 onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
-                placeholder="villa-monolit"
+                placeholder="ayvalik-tas-evi"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-xs font-mono text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
               />
             </div>
@@ -280,7 +280,7 @@ export default function ProjectFormPage() {
                 type="text"
                 value={formData.location || ""}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                placeholder="Bodrum, Muğla"
+                placeholder="Ayvalık, Balıkesir"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
               />
             </div>
@@ -306,7 +306,7 @@ export default function ProjectFormPage() {
                 type="text"
                 value={formData.area || ""}
                 onChange={(e) => setFormData({ ...formData, area: e.target.value })}
-                placeholder="680 m²"
+                placeholder="410 m²"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
               />
             </div>
@@ -355,7 +355,7 @@ export default function ProjectFormPage() {
               type="text"
               value={formData.summary || ""}
               onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
-              placeholder="Ege kıyısında doğal taş, brüt beton ve kesintisiz deniz perspektifinin dingin buluşması."
+              placeholder="Zeytinlik içinde, yaz sıcağını kıran derin saçakları ve avlusuyla dört mevsim yaşanabilen bir ev."
               className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
             />
           </div>

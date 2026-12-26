@@ -49,7 +49,7 @@ export default function HomePage() {
               <div className="flex items-center justify-between border-b border-peak-blue/20 pb-3 font-mono text-[10px] uppercase tracking-[0.24em] text-peak-slate">
                 <span className="inline-flex items-center gap-2 font-semibold text-peak-blue">
                   <span className="w-2 h-2 bg-peak-brass" />
-                  {settings.hero_badge || "Mimarlık & Tasarım Stüdyosu"}
+                  {settings.hero_badge || "İstanbul • Mimarlık Ofisi"}
                 </span>
                 <span>PAFTA // 01</span>
               </div>
@@ -59,7 +59,7 @@ export default function HomePage() {
                 dangerouslySetInnerHTML={{
                   __html: sanitizeHeroHtml(
                     settings.hero_title_html ||
-                      "Yalın formlar, <br class='hidden sm:inline' /><b class='font-bold italic font-serif'>zamansız mekânlar</b> ve <br class='hidden sm:inline' />özgün mimari kimlik."
+                      "İçinde yaşanacak <br class='hidden sm:inline' /><b class='font-bold italic font-serif'>gerçek mekânlar</b> ve <br class='hidden sm:inline' />sade yapılar."
                   ),
                 }}
               />
@@ -78,7 +78,7 @@ export default function HomePage() {
                   href="/projeler"
                   className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-peak-blue text-peak-paper font-mono font-semibold text-xs uppercase tracking-[0.2em] hover:bg-peak-navy transition-all shadow-[4px_4px_0px_#c88a2e] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#c88a2e] cursor-pointer"
                 >
-                  <span>{settings.hero_primary_btn_text || "Projeleri İncele"}</span>
+                  <span>{settings.hero_primary_btn_text || "Projeleri Gör"}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-peak-brass" />
                 </Link>
 
@@ -86,7 +86,7 @@ export default function HomePage() {
                   onClick={openAbout}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border-2 border-peak-blue text-peak-blue font-mono font-semibold text-xs uppercase tracking-[0.18em] hover:bg-peak-blue hover:text-peak-paper transition-colors cursor-pointer bg-peak-card"
                 >
-                  <span>{settings.hero_secondary_btn_text || "Hakkımızda & İletişim"}</span>
+                  <span>{settings.hero_secondary_btn_text || "Ofisimiz & İletişim"}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-peak-brass" />
                 </button>
               </div>
@@ -94,26 +94,26 @@ export default function HomePage() {
               <div className="grid grid-cols-3 border-t border-peak-blue/20 pt-4 gap-3 font-mono">
                 <div>
                   <span className="block text-xl font-display font-bold text-peak-blue">
-                    {settings.stat_1_number || "35+"}
+                    {settings.stat_1_number || "42"}
                   </span>
                   <span className="text-[10px] uppercase tracking-[0.14em] text-peak-slate">
-                    {settings.stat_1_label || "Proje"}
+                    {settings.stat_1_label || "Teslim Edilen İş"}
                   </span>
                 </div>
                 <div className="border-l border-peak-border pl-3">
                   <span className="block text-xl font-display font-bold text-peak-blue">
-                    {settings.stat_2_number || "10+"}
+                    {settings.stat_2_number || "12"}
                   </span>
                   <span className="text-[10px] uppercase tracking-[0.14em] text-peak-slate">
-                    {settings.stat_2_label || "Yıl"}
+                    {settings.stat_2_label || "Yıllık Pratik"}
                   </span>
                 </div>
                 <div className="border-l border-peak-border pl-3">
                   <span className="block text-xl font-display font-bold text-peak-brass">
-                    {settings.stat_3_number || "100%"}
+                    {settings.stat_3_number || "8"}
                   </span>
                   <span className="text-[10px] uppercase tracking-[0.14em] text-peak-slate">
-                    {settings.stat_3_label || "Özgün"}
+                    {settings.stat_3_label || "Farklı Şehir"}
                   </span>
                 </div>
               </div>
@@ -224,10 +224,10 @@ export default function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-peak-blue pb-5">
           <div>
             <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-peak-brass font-semibold">
-              SEÇKİ // {settings.featured_section_tag || "Seçili Çalışmalar"}
+              SEÇKİ // {settings.featured_section_tag || "Son Dönem İşler"}
             </span>
             <h2 className="text-2xl sm:text-4xl font-display font-semibold tracking-tight text-peak-blue mt-1">
-              {settings.featured_section_title || "Öne Çıkan Projeler"}
+              {settings.featured_section_title || "Seçtiğimiz Projeler"}
             </h2>
           </div>
 
@@ -236,7 +236,7 @@ export default function HomePage() {
             className="font-mono text-xs uppercase tracking-[0.2em] font-semibold text-peak-blue hover:text-peak-brass inline-flex items-center gap-2 transition-colors group border border-peak-blue px-4 py-2 bg-peak-card"
           >
             <span>
-              {settings.featured_view_all_text || "Tüm Projeleri Gör"}
+              {settings.featured_view_all_text || "Tüm Arşivi Gör"}
               {!isLoading ? ` (${projects.length})` : ""}
             </span>
             <ArrowRight className="w-3.5 h-3.5 text-peak-brass group-hover:translate-x-1 transition-transform" />
@@ -408,7 +408,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16 space-y-6 lg:border-r border-peak-paper/15">
               <div className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.26em] font-semibold text-peak-brass">
                 <span className="w-6 h-[2px] bg-peak-brass" />
-                <span>MANİFESTO // {settings.manifesto_tag || "Mimarlık Yaklaşımı"}</span>
+                <span>YAKLAŞIM // {settings.manifesto_tag || "Nasıl Çalışıyoruz?"}</span>
               </div>
 
               <blockquote className="text-2xl sm:text-3xl lg:text-4xl font-display font-normal text-peak-paper leading-snug border-l-4 border-peak-brass pl-6">
@@ -427,7 +427,7 @@ export default function HomePage() {
                   onClick={openAbout}
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-peak-paper text-peak-blue font-mono font-semibold text-xs uppercase tracking-[0.2em] hover:bg-peak-brass hover:text-peak-paper transition-colors cursor-pointer"
                 >
-                  <span>{settings.manifesto_btn_text || "Hakkımızda & Ekibimiz"}</span>
+                  <span>{settings.manifesto_btn_text || "Bizi Tanıyın"}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>

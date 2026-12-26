@@ -188,7 +188,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.hero_badge || ""}
                 onChange={(e) => setSettings({ ...settings, hero_badge: e.target.value })}
-                placeholder="Mimarlık & Tasarım Stüdyosu"
+                placeholder="İstanbul • Mimarlık Ofisi"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
               />
             </div>
@@ -207,7 +207,7 @@ export default function AdminSettingsPage() {
                 required
                 value={settings.hero_title_html || ""}
                 onChange={(e) => setSettings({ ...settings, hero_title_html: e.target.value })}
-                placeholder="Yalın formlar, <br /><b>zamansız mekânlar</b> ve <br />özgün mimari kimlik."
+                placeholder="İçinde yaşanacak <br /><b>gerçek mekânlar</b> ve <br />sade yapılar."
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-xs font-mono text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900 leading-relaxed"
               />
               <p className="text-[11px] text-neutral-500 mt-1">
@@ -235,7 +235,7 @@ export default function AdminSettingsPage() {
                 rows={3}
                 value={settings.hero_description || ""}
                 onChange={(e) => setSettings({ ...settings, hero_description: e.target.value })}
-                placeholder="Peak Mimarlık; ışık, malzeme ve topoğrafyanın dingin dengesini arayan çağdaş bir mimarlık pratiğidir."
+                placeholder="Peak Mimarlık'ta arsayı, gün ışığını ve gündelik hayatı dinleyerek başlıyoruz..."
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900 leading-relaxed"
               />
             </div>
@@ -249,7 +249,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.hero_primary_btn_text || ""}
                   onChange={(e) => setSettings({ ...settings, hero_primary_btn_text: e.target.value })}
-                  placeholder="Projeleri İncele"
+                  placeholder="Projeleri Gör"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -262,7 +262,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.hero_secondary_btn_text || ""}
                   onChange={(e) => setSettings({ ...settings, hero_secondary_btn_text: e.target.value })}
-                  placeholder="Hakkımızda & İletişim"
+                  placeholder="Ofisimiz & İletişim"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -293,7 +293,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.featured_section_tag || ""}
                   onChange={(e) => setSettings({ ...settings, featured_section_tag: e.target.value })}
-                  placeholder="Seçili Çalışmalar"
+                  placeholder="Son Dönem İşler"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -306,7 +306,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.featured_section_title || ""}
                   onChange={(e) => setSettings({ ...settings, featured_section_title: e.target.value })}
-                  placeholder="Öne Çıkan Projeler"
+                  placeholder="Seçtiğimiz Projeler"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -319,7 +319,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.featured_view_all_text || ""}
                   onChange={(e) => setSettings({ ...settings, featured_view_all_text: e.target.value })}
-                  placeholder="Tüm Projeleri Gör"
+                  placeholder="Tüm Arşivi Gör"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -339,7 +339,7 @@ export default function AdminSettingsPage() {
                     type="text"
                     value={settings.manifesto_tag || ""}
                     onChange={(e) => setSettings({ ...settings, manifesto_tag: e.target.value })}
-                    placeholder="Mimarlık Yaklaşımı"
+                    placeholder="Nasıl Çalışıyoruz?"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                   />
                 </div>
@@ -352,7 +352,7 @@ export default function AdminSettingsPage() {
                     type="text"
                     value={settings.manifesto_btn_text || ""}
                     onChange={(e) => setSettings({ ...settings, manifesto_btn_text: e.target.value })}
-                    placeholder="Hakkımızda & Ekibimiz"
+                    placeholder="Bizi Tanıyın"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                   />
                 </div>
@@ -366,7 +366,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.manifesto_quote || settings.philosophy || ""}
                   onChange={(e) => setSettings({ ...settings, manifesto_quote: e.target.value })}
-                  placeholder="Mimarlık, sadece yapı inşa etmek değil; insan ruhuna dokunan..."
+                  placeholder="İyi bir bina kendini göstermek için bağırmaz..."
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm italic text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -379,7 +379,7 @@ export default function AdminSettingsPage() {
                   rows={3}
                   value={settings.manifesto_body || settings.about_description_p1 || ""}
                   onChange={(e) => setSettings({ ...settings, manifesto_body: e.target.value })}
-                  placeholder="Tasarım felsefemiz; fazlalıklardan arındırılmış yalın formlar..."
+                  placeholder="Her projeye arsanın rüzgârını, komşu binaları ve gündelik hayatı anlayarak başlıyoruz..."
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900 leading-relaxed"
                 />
               </div>
@@ -470,7 +470,7 @@ export default function AdminSettingsPage() {
                     type="text"
                     value={settings.projects_page_tag || ""}
                     onChange={(e) => setSettings({ ...settings, projects_page_tag: e.target.value })}
-                    placeholder="Peak Mimarlık Portfolyosu"
+                    placeholder="Peak Mimarlık Arşivi"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                   />
                 </div>
@@ -528,7 +528,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.about_modal_title || ""}
                   onChange={(e) => setSettings({ ...settings, about_modal_title: e.target.value })}
-                  placeholder="Hakkımızda & İletişim"
+                  placeholder="Ofisimiz & İletişim"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -543,7 +543,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.about_tab1_label || ""}
                   onChange={(e) => setSettings({ ...settings, about_tab1_label: e.target.value })}
-                  placeholder="Felsefe & Vizyon"
+                  placeholder="Ofisimiz"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -556,7 +556,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.about_tab2_label || ""}
                   onChange={(e) => setSettings({ ...settings, about_tab2_label: e.target.value })}
-                  placeholder="Hizmetlerimiz"
+                  placeholder="Neler Yapıyoruz?"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -583,7 +583,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.about_subtitle || ""}
                 onChange={(e) => setSettings({ ...settings, about_subtitle: e.target.value })}
-                placeholder="Mekânın doğasını, ışık ve malzemenin yalın dengesiyle yeniden tanımlıyoruz."
+                placeholder="Gösterişten uzak, bulunduğu yere yakışan ve gerçekten kullanışlı yapılar tasarlıyoruz."
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
               />
             </div>
@@ -624,16 +624,16 @@ export default function AdminSettingsPage() {
                   <span className="text-[10px] uppercase font-bold text-neutral-500">1. İstatistik</span>
                   <input
                     type="text"
-                    value={settings.stat_1_number || "35+"}
+                    value={settings.stat_1_number || "42"}
                     onChange={(e) => setSettings({ ...settings, stat_1_number: e.target.value })}
-                    placeholder="35+"
+                    placeholder="42"
                     className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-neutral-300 text-xs font-bold text-neutral-900"
                   />
                   <input
                     type="text"
-                    value={settings.stat_1_label || "Tamamlanan Proje"}
+                    value={settings.stat_1_label || "Teslim Edilen İş"}
                     onChange={(e) => setSettings({ ...settings, stat_1_label: e.target.value })}
-                    placeholder="Tamamlanan Proje"
+                    placeholder="Teslim Edilen İş"
                     className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-neutral-300 text-xs text-neutral-700 font-medium"
                   />
                 </div>
@@ -642,16 +642,16 @@ export default function AdminSettingsPage() {
                   <span className="text-[10px] uppercase font-bold text-neutral-500">2. İstatistik</span>
                   <input
                     type="text"
-                    value={settings.stat_2_number || "10+"}
+                    value={settings.stat_2_number || "12"}
                     onChange={(e) => setSettings({ ...settings, stat_2_number: e.target.value })}
-                    placeholder="10+"
+                    placeholder="12"
                     className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-neutral-300 text-xs font-bold text-neutral-900"
                   />
                   <input
                     type="text"
-                    value={settings.stat_2_label || "Yıllık Deneyim"}
+                    value={settings.stat_2_label || "Yıllık Pratik"}
                     onChange={(e) => setSettings({ ...settings, stat_2_label: e.target.value })}
-                    placeholder="Yıllık Deneyim"
+                    placeholder="Yıllık Pratik"
                     className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-neutral-300 text-xs text-neutral-700 font-medium"
                   />
                 </div>
@@ -660,16 +660,16 @@ export default function AdminSettingsPage() {
                   <span className="text-[10px] uppercase font-bold text-neutral-500">3. İstatistik</span>
                   <input
                     type="text"
-                    value={settings.stat_3_number || "100%"}
+                    value={settings.stat_3_number || "8"}
                     onChange={(e) => setSettings({ ...settings, stat_3_number: e.target.value })}
-                    placeholder="100%"
+                    placeholder="8"
                     className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-neutral-300 text-xs font-bold text-neutral-900"
                   />
                   <input
                     type="text"
-                    value={settings.stat_3_label || "Özgün Mimari"}
+                    value={settings.stat_3_label || "Farklı Şehir"}
                     onChange={(e) => setSettings({ ...settings, stat_3_label: e.target.value })}
-                    placeholder="Özgün Mimari"
+                    placeholder="Farklı Şehir"
                     className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-neutral-300 text-xs text-neutral-700 font-medium"
                   />
                 </div>
@@ -754,7 +754,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={settings.contact_phone || ""}
                   onChange={(e) => setSettings({ ...settings, contact_phone: e.target.value })}
-                  placeholder="+90 (212) 450 80 90"
+                  placeholder="+90 (212) 284 62 15"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -812,7 +812,7 @@ export default function AdminSettingsPage() {
                 rows={3}
                 value={settings.footer_description || ""}
                 onChange={(e) => setSettings({ ...settings, footer_description: e.target.value })}
-                placeholder="Mekânın doğasını, ışık ve malzemenin yalın dengesiyle yeniden tanımlayan çağdaş mimarlık ve tasarım stüdyosu."
+                placeholder="İstanbul merkezli bağımsız mimarlık ve iç mimarlık ofisi. Sade, kullanışlı ve bulunduğu yere yakışan yapılar tasarlıyoruz."
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900 leading-relaxed"
               />
             </div>

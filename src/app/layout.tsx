@@ -8,22 +8,22 @@ import { AboutModal } from "@/components/modals/about-modal";
 import { ProjectModal } from "@/components/modals/project-modal";
 
 export const metadata: Metadata = {
-  title: "PEAK MİMARLIK | Mimarlık & Tasarım Stüdyosu",
+  title: "PEAK MİMARLIK | İstanbul Mimarlık & İç Mimarlık Ofisi",
   description:
-    "Peak Mimarlık; çağdaş mimarlık, iç mekân tasarımı ve kentsel ölçekte yenilikçi mekânsal çözümler üreten mimarlık ve tasarım ofisi.",
+    "Peak Mimarlık; İstanbul merkezli bağımsız mimarlık ve iç mimarlık ofisi. Konut, çalışma alanları ve yapı yenileme projeleri.",
   keywords: [
     "Mimarlık",
     "İç Mimarlık",
     "Peak Mimarlık",
     "Konut Projesi",
-    "Villa Mimarisi",
+    "Yapı Yenileme",
     "İstanbul Mimarlık Ofisi",
   ],
   authors: [{ name: "Peak Mimarlık" }],
   openGraph: {
-    title: "PEAK MİMARLIK | Mimarlık & Tasarım Stüdyosu",
+    title: "PEAK MİMARLIK | İstanbul Mimarlık & İç Mimarlık Ofisi",
     description:
-      "Mekânın doğasını, ışık ve malzemenin yalın dengesiyle yeniden tanımlayan çağdaş mimarlık ve tasarım stüdyosu.",
+      "Sade, kullanışlı ve bulunduğu yere yakışan yapılar tasarlayan bağımsız mimarlık ofisi.",
     type: "website",
     locale: "tr_TR",
   },

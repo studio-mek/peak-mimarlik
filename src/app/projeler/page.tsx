@@ -103,7 +103,7 @@ export default function ProjectsPage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-peak-blue pb-5">
           <div>
             <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-peak-brass font-semibold">
-              SERGİ ARŞİVİ // {settings.projects_page_tag || "Peak Mimarlık Portfolyosu"}
+              SERGİ ARŞİVİ // {settings.projects_page_tag || "Peak Mimarlık Arşivi"}
             </span>
             <h1 className="text-3xl sm:text-5xl font-display font-semibold tracking-tight text-peak-blue mt-1">
               {settings.projects_page_title || "Projeler"}

@@ -20,7 +20,7 @@ export function Footer() {
             <Logo />
             <p className="text-sm text-peak-slate max-w-sm leading-relaxed font-normal">
               {settings.footer_description ||
-                "Mekânın doğasını, ışık ve malzemenin yalın dengesiyle yeniden tanımlayan çağdaş mimarlık ve tasarım stüdyosu."}
+                "İstanbul merkezli bağımsız mimarlık ve iç mimarlık ofisi. Sade, kullanışlı ve bulunduğu yere yakışan yapılar tasarlıyoruz."}
             </p>
             <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-peak-slate pt-1">
               <span className="w-2 h-2 bg-peak-brass" />

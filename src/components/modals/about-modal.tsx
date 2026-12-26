@@ -112,8 +112,8 @@ export function AboutModal() {
   if (!isAboutOpen) return null;
 
   const tabs: { id: "about" | "services" | "contact"; num: string; label: string }[] = [
-    { id: "about", num: "01", label: settings.about_tab1_label || "Felsefe & Vizyon" },
-    { id: "services", num: "02", label: settings.about_tab2_label || "Hizmetlerimiz" },
+    { id: "about", num: "01", label: settings.about_tab1_label || "Ofisimiz" },
+    { id: "services", num: "02", label: settings.about_tab2_label || "Neler Yapıyoruz?" },
     { id: "contact", num: "03", label: settings.about_tab3_label || "İletişim & Randevu" },
   ];
 
@@ -253,26 +253,26 @@ export function AboutModal() {
                 <div className="grid grid-cols-3 border-2 border-peak-blue bg-peak-card divide-x divide-peak-blue/20">
                   <div className="p-4 sm:p-5">
                     <span className="text-2xl sm:text-3xl font-display font-bold text-peak-blue block">
-                      {settings.stat_1_number || "35+"}
+                      {settings.stat_1_number || "42"}
                     </span>
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-peak-slate mt-1">
-                      {settings.stat_1_label || "Tamamlanan Proje"}
+                      {settings.stat_1_label || "Teslim Edilen İş"}
                     </p>
                   </div>
                   <div className="p-4 sm:p-5">
                     <span className="text-2xl sm:text-3xl font-display font-bold text-peak-blue block">
-                      {settings.stat_2_number || "10+"}
+                      {settings.stat_2_number || "12"}
                     </span>
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-peak-slate mt-1">
-                      {settings.stat_2_label || "Yıllık Deneyim"}
+                      {settings.stat_2_label || "Yıllık Pratik"}
                     </p>
                   </div>
                   <div className="p-4 sm:p-5">
                     <span className="text-2xl sm:text-3xl font-display font-bold text-peak-brass block">
-                      {settings.stat_3_number || "100%"}
+                      {settings.stat_3_number || "8"}
                     </span>
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-peak-slate mt-1">
-                      {settings.stat_3_label || "Özgün Mimari"}
+                      {settings.stat_3_label || "Farklı Şehir"}
                     </p>
                   </div>
                 </div>
@@ -285,7 +285,7 @@ export function AboutModal() {
                 {/* Architectural Quote Block */}
                 <div className="p-6 sm:p-8 bg-peak-blue text-peak-paper border-l-4 border-peak-brass">
                   <span className="font-mono text-[10px] tracking-[0.24em] uppercase text-peak-brass font-semibold block mb-3">
-                    TASARIM MANİFESTOSU
+                    OFİS NOTU
                   </span>
                   <blockquote className="text-base sm:text-lg font-serif italic text-peak-paper leading-relaxed">
                     &ldquo;{settings.philosophy}&rdquo;
@@ -299,10 +299,10 @@ export function AboutModal() {
               <div className="space-y-6 animate-fade-in">
                 <div className="space-y-2">
                   <h3 className="text-xl sm:text-2xl font-display font-semibold text-peak-blue">
-                    Mimari & İç Mimari Hizmet Alanlarımız
+                    Çalışma Alanlarımız
                   </h3>
                   <p className="text-sm text-peak-slate">
-                    Konsept geliştirmeden uygulama detaylarına kadar her ölçekte profesyonel mimari çözümler.
+                    İlk görüşmeden şantiye teslimine kadar projenin her aşamasında yanınızdayız.
                   </p>
                 </div>
 
@@ -334,10 +334,10 @@ export function AboutModal() {
               <div className="space-y-6 animate-fade-in">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-display font-semibold text-peak-blue">
-                    Bizimle İletişime Geçin
+                    Konuşalım
                   </h3>
                   <p className="text-sm text-peak-slate mt-1">
-                    Yeni bir proje, arazi analizi veya fikir alışverişi için bize doğrudan ulaşabilirsiniz.
+                    Aklınızda bir proje, arsa ya da yenileme fikri varsa uğrayabilir veya aşağıdan yazabilirsiniz.
                   </p>
                 </div>
 
@@ -475,7 +475,7 @@ export function AboutModal() {
                         type="text"
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        placeholder="Villa Tasarımı, İç Mimari vb."
+                        placeholder="Ev yenileme, yeni yapı, ofis vb."
                         className="w-full px-3.5 py-2.5 border border-peak-blue/30 bg-peak-paper text-sm text-peak-blue placeholder:text-peak-slate/60 focus:outline-none focus:border-peak-brass"
                       />
                     </div>
