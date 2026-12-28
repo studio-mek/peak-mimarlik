@@ -70,7 +70,7 @@ export default function SupabaseGuidePage() {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(SQL_SCHEMA);
+    navigator.clipboard?.writeText(SQL_SCHEMA);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };

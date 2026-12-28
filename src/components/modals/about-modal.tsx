@@ -4,19 +4,58 @@ import React, { useState, useEffect } from "react";
 import { useModal } from "@/context/modal-context";
 import { useSiteSettings } from "@/context/settings-context";
 import { submitContactMessage } from "@/lib/data-service";
+import { sanitizeHref } from "@/lib/sanitize-html";
 import { Logo } from "@/components/logo";
 import {
   X,
   Mail,
   Phone,
-  Instagram,
-  Linkedin,
   Send,
   CheckCircle2,
   AlertCircle,
   MapPin,
   Clock,
 } from "lucide-react";
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
 
 export function AboutModal() {
   const { isAboutOpen, closeAbout } = useModal();
@@ -510,32 +549,37 @@ export function AboutModal() {
                 </form>
 
                 {/* Social links */}
-                {(settings.instagram_url || settings.linkedin_url) && (
-                  <div className="flex flex-wrap items-center gap-3">
-                    {settings.instagram_url && (
-                      <a
-                        href={settings.instagram_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 border border-peak-blue/30 bg-peak-card font-mono text-xs uppercase tracking-[0.18em] font-semibold text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors"
-                      >
-                        <Instagram className="w-4 h-4" />
-                        <span>Instagram</span>
-                      </a>
-                    )}
-                    {settings.linkedin_url && (
-                      <a
-                        href={settings.linkedin_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 border border-peak-blue/30 bg-peak-card font-mono text-xs uppercase tracking-[0.18em] font-semibold text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors"
-                      >
-                        <Linkedin className="w-4 h-4" />
-                        <span>LinkedIn</span>
-                      </a>
-                    )}
-                  </div>
-                )}
+                {(() => {
+                  const instagramHref = sanitizeHref(settings.instagram_url);
+                  const linkedinHref = sanitizeHref(settings.linkedin_url);
+                  if (!instagramHref && !linkedinHref) return null;
+                  return (
+                    <div className="flex flex-wrap items-center gap-3">
+                      {instagramHref && (
+                        <a
+                          href={instagramHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 border border-peak-blue/30 bg-peak-card font-mono text-xs uppercase tracking-[0.18em] font-semibold text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors"
+                        >
+                          <InstagramIcon className="w-4 h-4" />
+                          <span>Instagram</span>
+                        </a>
+                      )}
+                      {linkedinHref && (
+                        <a
+                          href={linkedinHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 border border-peak-blue/30 bg-peak-card font-mono text-xs uppercase tracking-[0.18em] font-semibold text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors"
+                        >
+                          <LinkedinIcon className="w-4 h-4" />
+                          <span>LinkedIn</span>
+                        </a>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             )}
           </div>

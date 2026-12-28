@@ -13,11 +13,10 @@ import {
   Plus, 
   Trash2, 
   Upload, 
-  Image as ImageIcon, 
   CheckCircle2, 
+  AlertCircle,
   Loader2, 
   Link as LinkIcon,
-  X
 } from "lucide-react";
 
 export default function ProjectFormPage() {
@@ -52,7 +51,7 @@ export default function ProjectFormPage() {
   const [saving, setSaving] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
   const [uploadingGallery, setUploadingGallery] = useState(false);
-  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [showCoverUrlInput, setShowCoverUrlInput] = useState(false);
   const [showGalleryUrlInput, setShowGalleryUrlInput] = useState(false);
 
@@ -83,11 +82,15 @@ export default function ProjectFormPage() {
     if (!file) return;
 
     setUploadingCover(true);
+    setStatus(null);
     try {
       const url = await uploadImageFile(file);
       setFormData((prev) => ({ ...prev, cover_image: url }));
-    } catch (err: any) {
-      alert(err.message || "Kapak görseli yüklenirken hata oluştu.");
+    } catch (err) {
+      setStatus({
+        type: "error",
+        text: err instanceof Error ? err.message : "Kapak görseli yüklenirken hata oluştu.",
+      });
     } finally {
       setUploadingCover(false);
       if (coverInputRef.current) coverInputRef.current.value = "";
@@ -100,6 +103,7 @@ export default function ProjectFormPage() {
     if (!files || files.length === 0) return;
 
     setUploadingGallery(true);
+    setStatus(null);
     try {
       const uploadPromises = Array.from(files).map((f) => uploadImageFile(f));
       const urls = await Promise.all(uploadPromises);
@@ -107,8 +111,11 @@ export default function ProjectFormPage() {
         ...prev,
         gallery: [...(prev.gallery || []), ...urls],
       }));
-    } catch (err: any) {
-      alert(err.message || "Galeri görselleri yüklenirken hata oluştu.");
+    } catch (err) {
+      setStatus({
+        type: "error",
+        text: err instanceof Error ? err.message : "Galeri görselleri yüklenirken hata oluştu.",
+      });
     } finally {
       setUploadingGallery(false);
       if (galleryInputRef.current) galleryInputRef.current.value = "";
@@ -141,6 +148,7 @@ export default function ProjectFormPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
+    setStatus(null);
 
     const services = (servicesInput || "")
       .split(",")
@@ -154,13 +162,19 @@ export default function ProjectFormPage() {
         services,
       });
 
-      setMessage("Proje başarıyla kaydedildi!");
+      setStatus({ type: "success", text: "Proje başarıyla kaydedildi!" });
       setTimeout(() => {
         router.push("/mertkaanerdem/projects");
       }, 1000);
     } catch (err) {
       console.error("Save error", err);
-      setMessage("Hata oluştu, lütfen tekrar deneyin.");
+      setStatus({
+        type: "error",
+        text:
+          err instanceof Error && err.message
+            ? err.message
+            : "Hata oluştu, lütfen tekrar deneyin.",
+      });
     } finally {
       setSaving(false);
     }
@@ -188,10 +202,21 @@ export default function ProjectFormPage() {
         </div>
       </div>
 
-      {message && (
-        <div className="p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-xs font-bold flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-green-600" />
-          <span>{message}</span>
+      {status && (
+        <div
+          role={status.type === "error" ? "alert" : "status"}
+          className={`p-4 rounded-xl text-xs font-bold flex items-center gap-2 border ${
+            status.type === "success"
+              ? "bg-green-50 border-green-200 text-green-800"
+              : "bg-red-50 border-red-200 text-red-700"
+          }`}
+        >
+          {status.type === "success" ? (
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-green-600" />
+          ) : (
+            <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+          )}
+          <span>{status.text}</span>
         </div>
       )}
 

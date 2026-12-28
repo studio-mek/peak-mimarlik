@@ -5,6 +5,15 @@ export const MAX_IMAGE_SIZE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;
 export const IMAGE_TOO_LARGE_ERROR =
   "Görsel boyutu en fazla 2 MB olabilir. Lütfen daha küçük bir dosya seçin.";
 
+const ALLOWED_IMAGE_MIME_TYPES: Record<string, string> = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/jpg": "jpg",
+  "image/webp": "webp",
+  "image/gif": "gif",
+  "image/avif": "avif",
+};
+
 /**
  * Resim dosyasını yükler:
  * 1. Supabase bağlı ise: Supabase Storage 'project-images' bucket'ına yükler ve genel URL'yi döndürür.
@@ -12,8 +21,8 @@ export const IMAGE_TOO_LARGE_ERROR =
  * 2. Supabase bağlı değilse (Yerel/Demo mod): Resmi Base64 Data URL'e çevirip döndürür.
  */
 export async function uploadImageFile(file: File): Promise<string> {
-  // Validate file type
-  if (!file.type.startsWith("image/")) {
+  const safeExt = ALLOWED_IMAGE_MIME_TYPES[file.type.toLowerCase()];
+  if (!safeExt) {
     throw new Error("Lütfen geçerli bir görsel dosyası (PNG, JPG, WEBP) seçin.");
   }
 
@@ -24,8 +33,7 @@ export async function uploadImageFile(file: File): Promise<string> {
 
   // 1. Supabase Storage Upload
   if (isSupabaseConfigured && supabase) {
-    const fileExt = file.name.split(".").pop() || "jpg";
-    const cleanFileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
+    const cleanFileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${safeExt}`;
     const filePath = `projects/${cleanFileName}`;
 
     const { data, error } = await supabase.storage
