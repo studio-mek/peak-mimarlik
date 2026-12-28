@@ -5,11 +5,14 @@ import Link from "next/link";
 import { Logo } from "./logo";
 import { useModal } from "@/context/modal-context";
 import { useSiteSettings } from "@/context/settings-context";
+import { sanitizeHref } from "@/lib/sanitize-html";
 import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   const { openAbout } = useModal();
   const { settings } = useSiteSettings();
+  const instagramHref = sanitizeHref(settings.instagram_url);
+  const linkedinHref = sanitizeHref(settings.linkedin_url);
 
   return (
     <footer className="border-t-2 border-peak-blue bg-peak-surface text-peak-blue transition-colors">
@@ -86,11 +89,11 @@ export function Footer() {
                   {settings.contact_phone}
                 </a>
               </p>
-              {(settings.instagram_url || settings.linkedin_url) && (
+              {(instagramHref || linkedinHref) && (
                 <div className="flex items-center gap-5 pt-2">
-                  {settings.instagram_url && (
+                  {instagramHref && (
                     <a
-                      href={settings.instagram_url}
+                      href={instagramHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-mono text-[11px] uppercase tracking-[0.2em] font-semibold text-peak-blue hover:text-peak-brass transition-colors"
@@ -98,9 +101,9 @@ export function Footer() {
                       Instagram ↗
                     </a>
                   )}
-                  {settings.linkedin_url && (
+                  {linkedinHref && (
                     <a
-                      href={settings.linkedin_url}
+                      href={linkedinHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-mono text-[11px] uppercase tracking-[0.2em] font-semibold text-peak-blue hover:text-peak-brass transition-colors"

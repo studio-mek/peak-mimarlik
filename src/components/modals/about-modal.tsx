@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useModal } from "@/context/modal-context";
 import { useSiteSettings } from "@/context/settings-context";
 import { submitContactMessage } from "@/lib/data-service";
+import { sanitizeHref } from "@/lib/sanitize-html";
 import { Logo } from "@/components/logo";
 import {
   X,
@@ -548,32 +549,37 @@ export function AboutModal() {
                 </form>
 
                 {/* Social links */}
-                {(settings.instagram_url || settings.linkedin_url) && (
-                  <div className="flex flex-wrap items-center gap-3">
-                    {settings.instagram_url && (
-                      <a
-                        href={settings.instagram_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 border border-peak-blue/30 bg-peak-card font-mono text-xs uppercase tracking-[0.18em] font-semibold text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors"
-                      >
-                        <InstagramIcon className="w-4 h-4" />
-                        <span>Instagram</span>
-                      </a>
-                    )}
-                    {settings.linkedin_url && (
-                      <a
-                        href={settings.linkedin_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 border border-peak-blue/30 bg-peak-card font-mono text-xs uppercase tracking-[0.18em] font-semibold text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors"
-                      >
-                        <LinkedinIcon className="w-4 h-4" />
-                        <span>LinkedIn</span>
-                      </a>
-                    )}
-                  </div>
-                )}
+                {(() => {
+                  const instagramHref = sanitizeHref(settings.instagram_url);
+                  const linkedinHref = sanitizeHref(settings.linkedin_url);
+                  if (!instagramHref && !linkedinHref) return null;
+                  return (
+                    <div className="flex flex-wrap items-center gap-3">
+                      {instagramHref && (
+                        <a
+                          href={instagramHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 border border-peak-blue/30 bg-peak-card font-mono text-xs uppercase tracking-[0.18em] font-semibold text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors"
+                        >
+                          <InstagramIcon className="w-4 h-4" />
+                          <span>Instagram</span>
+                        </a>
+                      )}
+                      {linkedinHref && (
+                        <a
+                          href={linkedinHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 border border-peak-blue/30 bg-peak-card font-mono text-xs uppercase tracking-[0.18em] font-semibold text-peak-blue hover:bg-peak-blue hover:text-peak-paper transition-colors"
+                        >
+                          <LinkedinIcon className="w-4 h-4" />
+                          <span>LinkedIn</span>
+                        </a>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             )}
           </div>

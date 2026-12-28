@@ -5,6 +5,7 @@ import { useSiteSettings } from "@/context/settings-context";
 import { useAdminAuth } from "@/lib/admin-auth";
 import { SiteSettings } from "@/types";
 import { INITIAL_SITE_SETTINGS } from "@/lib/mock-data";
+import { sanitizeHeroHtml } from "@/lib/sanitize-html";
 import { 
   Save, 
   CheckCircle2, 
@@ -222,7 +223,9 @@ export default function AdminSettingsPage() {
                 </div>
                 <div
                   className="text-xl sm:text-2xl font-display font-light text-neutral-900 leading-snug pt-1"
-                  dangerouslySetInnerHTML={{ __html: settings.hero_title_html || "" }}
+                  dangerouslySetInnerHTML={{
+                    __html: sanitizeHeroHtml(settings.hero_title_html || ""),
+                  }}
                 />
               </div>
             </div>

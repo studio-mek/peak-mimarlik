@@ -3,14 +3,17 @@ const ALLOWED_TAGS = new Set(["br", "b", "strong", "i", "em", "span"]);
 /**
  * Sanitizes limited inline HTML for hero titles.
  * Only allows safe formatting tags (br, b, strong, i, em, span) and safe class attributes.
- * Strips script/style/iframe blocks, event handlers, and all disallowed tags/attributes.
+ * Strips HTML comments, dangerous blocks, event handlers, and all disallowed tags/attributes.
  */
 export function sanitizeHeroHtml(input: string): string {
   if (!input) return "";
 
+  // Strip HTML comments
+  const withoutComments = input.replace(/<!--[\s\S]*?-->/g, "");
+
   // Remove dangerous block elements along with their inner content
-  const withoutDangerousBlocks = input.replace(
-    /<(script|style|iframe|object|embed|svg|math)[^>]*>[\s\S]*?<\/\1>/gi,
+  const withoutDangerousBlocks = withoutComments.replace(
+    /<(script|style|iframe|object|embed|svg|math|noscript|template|textarea|title|xmp)[^>]*>[\s\S]*?<\/\1>/gi,
     ""
   );
 
@@ -40,4 +43,29 @@ export function sanitizeHeroHtml(input: string): string {
       return safeClass ? `<${tag} class="${safeClass}">` : `<${tag}>`;
     }
   );
+}
+
+/**
+ * Validates external or relative links to prevent javascript:, data:, or vbscript: XSS.
+ * Allows http:, https:, and single-slash relative paths.
+ */
+export function sanitizeHref(url: string | undefined | null): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
+    return trimmed;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.toString();
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
 }
