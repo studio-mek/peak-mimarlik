@@ -9,6 +9,7 @@ import { sanitizeHeroHtml } from "@/lib/sanitize-html";
 import { 
   Save, 
   CheckCircle2, 
+  AlertCircle,
   RotateCcw, 
   LayoutTemplate, 
   Sparkles, 
@@ -30,7 +31,7 @@ export default function AdminSettingsPage() {
     "header" | "hero" | "sections" | "about" | "services" | "contact" | "footer" | "security"
   >("hero");
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   // Password change state
   const [newPassword, setNewPassword] = useState("");
@@ -45,17 +46,20 @@ export default function AdminSettingsPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
+    setStatus(null);
     try {
       await updateSettings(settings);
-      setMessage("Tüm site metinleri ve ayarları başarıyla kaydedildi!");
-      setTimeout(() => setMessage(""), 3500);
+      setStatus({ type: "success", text: "Tüm site metinleri ve ayarları başarıyla kaydedildi!" });
+      setTimeout(() => setStatus(null), 3500);
     } catch (err) {
       console.error(err);
-      setMessage(
-        err instanceof Error && err.message
-          ? `Kayıt sırasında hata oluştu: ${err.message}`
-          : "Kayıt sırasında hata oluştu."
-      );
+      setStatus({
+        type: "error",
+        text:
+          err instanceof Error && err.message
+            ? `Kayıt sırasında hata oluştu: ${err.message}`
+            : "Kayıt sırasında hata oluştu.",
+      });
     } finally {
       setSaving(false);
     }
@@ -63,10 +67,22 @@ export default function AdminSettingsPage() {
 
   const handleReset = async () => {
     if (confirm("Tüm site metinlerini ve ayarlarını varsayılan fabrika ayarlarına sıfırlamak istiyor musunuz?")) {
-      setSettings(INITIAL_SITE_SETTINGS);
-      await updateSettings(INITIAL_SITE_SETTINGS);
-      setMessage("Ayarlar varsayılana sıfırlandı!");
-      setTimeout(() => setMessage(""), 3000);
+      setStatus(null);
+      try {
+        setSettings(INITIAL_SITE_SETTINGS);
+        await updateSettings(INITIAL_SITE_SETTINGS);
+        setStatus({ type: "success", text: "Ayarlar varsayılana sıfırlandı!" });
+        setTimeout(() => setStatus(null), 3000);
+      } catch (err) {
+        console.error(err);
+        setStatus({
+          type: "error",
+          text:
+            err instanceof Error && err.message
+              ? `Sıfırlama sırasında hata oluştu: ${err.message}`
+              : "Sıfırlama sırasında hata oluştu.",
+        });
+      }
     }
   };
 
@@ -134,10 +150,21 @@ export default function AdminSettingsPage() {
         </button>
       </div>
 
-      {message && (
-        <div className="p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-xs font-bold flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-green-600" />
-          <span>{message}</span>
+      {status && (
+        <div
+          role={status.type === "error" ? "alert" : "status"}
+          className={`p-4 rounded-xl text-xs font-bold flex items-center gap-2 border ${
+            status.type === "success"
+              ? "bg-green-50 border-green-200 text-green-800"
+              : "bg-red-50 border-red-200 text-red-700"
+          }`}
+        >
+          {status.type === "success" ? (
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-green-600" />
+          ) : (
+            <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+          )}
+          <span>{status.text}</span>
         </div>
       )}
 
